@@ -41,8 +41,8 @@
 
   function serviceWorker(cfg) {
     const b = base(cfg.url);
-    return `/* Создано MonoApp: офлайн-страница вместо ошибки браузера. Остальные запросы идут в сеть как обычно. */
-const CACHE = 'monoapp-offline-v1';
+    return `/* Создано BlockoApp: офлайн-страница вместо ошибки браузера. Остальные запросы идут в сеть как обычно. */
+const CACHE = 'blockoapp-offline-v1';
 const OFFLINE = '${b}offline.html';
 
 self.addEventListener('install', (event) => {
@@ -51,7 +51,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('monoapp-offline-') && k !== CACHE).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('blockoapp-offline-') && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

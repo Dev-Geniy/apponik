@@ -21,7 +21,7 @@ self.FACTORY_FILES = [
   "path": "android/app/src/main/assets/offline.html"
  },
  {
-  "path": "android/app/src/main/java/app/monoapp/shell/MainActivity.java"
+  "path": "android/app/src/main/java/app/blockoapp/shell/MainActivity.java"
  },
  {
   "path": "android/app/src/main/res/values/themes.xml"
@@ -68,7 +68,7 @@ self.FACTORY_FILES = [
   "path": "desktop/src-tauri/src/main.rs"
  },
  {
-  "path": "ios/MonoApp/App.swift"
+  "path": "ios/BlockoApp/App.swift"
  },
  {
   "path": "scripts/prepare.mjs"

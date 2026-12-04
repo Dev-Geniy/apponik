@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MonoApp — сайт в приложение для Android, Windows, Linux, macOS и iOS</title>
+  <title>BlockoApp — сайт в приложение для Android, Windows, Linux, macOS и iOS</title>
   <meta name="description" content="Бесплатно превратите сайт в приложение: APK и AAB для Android, установщик для Windows, AppImage для Linux, DMG для macOS. Сборка в вашем GitHub, без водяных знаков.">
   <meta name="theme-color" content="#4b3df5">
   <link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
   <script>
     // Тема до отрисовки, чтобы не мигало.
     try {
-      var t = JSON.parse(localStorage.getItem('monoapp:theme') || '"system"');
+      var t = JSON.parse(localStorage.getItem('blockoapp:theme') || '"system"');
       document.documentElement.dataset.theme = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
     } catch (e) {}
   </script>
@@ -21,7 +21,7 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-logo" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="8" fill="var(--accent)"/><rect x="10" y="7.5" width="12" height="17" rx="2.6" fill="none" stroke="var(--accent-text)" stroke-width="2"/><path d="M14 21h4" stroke="var(--accent-text)" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="8" fill="var(--accent)"/><rect x="8.5" y="8.5" width="6.5" height="6.5" rx="1.8" fill="var(--accent-text)"/><rect x="17" y="8.5" width="6.5" height="6.5" rx="1.8" fill="var(--accent-text)" opacity=".7"/><rect x="8.5" y="17" width="6.5" height="6.5" rx="1.8" fill="var(--accent-text)" opacity=".7"/><rect x="17" y="17" width="6.5" height="6.5" rx="1.8" fill="#ff3d9a"/></symbol>
     <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 16V11a7 7 0 0 1 14 0v5zM7.5 5.5 6 3.5M16.5 5.5 18 3.5"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></symbol>
     <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM13 4.2l8-1.2v8.5h-8zM3 12.5h7.5v7L3 18.5zM13 12.5h8V21l-8-1.2z"/></symbol>
     <symbol id="i-linux" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12 15h5"/></symbol>
@@ -55,7 +55,7 @@
 
 <header>
   <div class="side">
-    <a class="logo" href="landing/" title="О проекте"><svg><use href="#i-logo"/></svg><span>Mono<em>App</em></span></a>
+    <a class="logo" href="landing/" title="О проекте"><svg><use href="#i-logo"/></svg><span>Blocko<em>App</em></span></a>
   </div>
   <div class="center">
     <div class="switch" role="group" aria-label="Раздел">
@@ -72,7 +72,7 @@
 <div class="popup" id="themeMenu" role="menu" hidden></div>
 <div class="popup" id="mainMenu" role="menu" hidden>
   <a href="landing/" role="menuitem"><svg><use href="#i-info"/></svg>О проекте</a>
-  <button id="mInstall" role="menuitem" hidden><svg><use href="#i-download"/></svg>Установить MonoApp</button>
+  <button id="mInstall" role="menuitem" hidden><svg><use href="#i-download"/></svg>Установить BlockoApp</button>
   <a id="mDesktop" href="#" target="_blank" rel="noopener" role="menuitem"><svg><use href="#i-windows"/></svg>Программа для ПК</a>
   <a id="mRepo" href="#" target="_blank" rel="noopener" role="menuitem"><svg><use href="#i-github"/></svg>Исходный код</a>
   <hr>
@@ -81,7 +81,7 @@
   <button id="mDonate" role="menuitem"><svg><use href="#i-heart"/></svg>Поддержать проект</button>
   <button id="mReset" role="menuitem"><svg><use href="#i-refresh"/></svg>Начать заново</button>
   <hr>
-  <div class="label" id="mVersion">MonoApp</div>
+  <div class="label" id="mVersion">BlockoApp</div>
 </div>
 
 <!-- ======================= Новое приложение ======================= -->
@@ -237,7 +237,7 @@
         <label class="toggle"><input type="checkbox" id="privateRepo"><span><b>Закрытый репозиторий</b><span>Скачивать файлы смогут только те, у кого есть доступ. Бесплатные минуты сборки ограничены.</span></span></label>
       </div>
     </details>
-    <p class="dev form-foot">Разработчик: <a href="https://chernov.men" target="_blank" rel="noopener">Chernov Agency</a> · MonoApp бесплатный</p>
+    <p class="dev form-foot">Разработчик: <a href="https://chernov.men" target="_blank" rel="noopener">Chernov Agency</a> · BlockoApp бесплатный</p>
   </section>
 
   <section class="stage" aria-label="Предпросмотр">
@@ -300,7 +300,7 @@
     <p>Приложение собирается бесплатно на серверах GitHub в <b>вашем</b> аккаунте. Файлы, ключ подписи и история остаются у вас, без очередей и водяных знаков.</p>
     <ol class="howto">
       <li>Нет аккаунта? <a href="https://github.com/signup" target="_blank" rel="noopener">Зарегистрируйтесь</a>, это бесплатно.</li>
-      <li>Откройте <a id="tokenLink" href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=MonoApp" target="_blank" rel="noopener">создание токена</a>: галочки <code>repo</code> и <code>workflow</code> уже стоят.</li>
+      <li>Откройте <a id="tokenLink" href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=BlockoApp" target="_blank" rel="noopener">создание токена</a>: галочки <code>repo</code> и <code>workflow</code> уже стоят.</li>
       <li>Срок: на ваш выбор. Нажмите <b>Generate token</b> внизу и скопируйте его.</li>
     </ol>
     <div class="field">
@@ -366,6 +366,7 @@
 </dialog>
 
 <dialog id="welcome" aria-label="Добро пожаловать">
+  <div id="welcomeHero"></div>
   <div class="content" id="welcomeBody"></div>
   <div class="foot"><button class="ghost" id="welcomeTour">Как это работает?</button><span class="grow"></span><button class="primary" data-close>Начать работу</button></div>
 </dialog>

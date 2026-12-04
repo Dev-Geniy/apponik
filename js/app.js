@@ -1,8 +1,8 @@
-/* MonoApp: форма приложения, предпросмотр, сборка в GitHub пользователя, архив проекта, мои приложения. */
+/* BlockoApp: форма приложения, предпросмотр, сборка в GitHub пользователя, архив проекта, мои приложения. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const CONFIG = window.MONO_CONFIG || {};
+  const CONFIG = window.BLOCKO_CONFIG || {};
   const { local } = window.Store;
   const OS = { android: 'Android', windows: 'Windows', linux: 'Linux', macos: 'macOS', ios: 'iOS' };
   const OS_ICON = { android: 'i-android', windows: 'i-windows', linux: 'i-linux', macos: 'i-mac', ios: 'i-ios' };
@@ -66,7 +66,7 @@
   function repoOfSite() {
     if (CONFIG.repo) return CONFIG.repo;
     const m = location.hostname.match(/^([^.]+)\.github\.io$/);
-    return m ? m[1] + '/' + (location.pathname.split('/')[1] || m[1] + '.github.io') : 'Dev-Geniy/mono-app';
+    return m ? m[1] + '/' + (location.pathname.split('/')[1] || m[1] + '.github.io') : 'Dev-Geniy/blocko-app';
   }
   document.addEventListener('click', (e) => {
     const close = e.target.closest('[data-close]');
@@ -697,7 +697,7 @@ ${key.base64}
           name = Factory.repoName(clean).replace(/-app$/, '') + '-app-' + i;
         }
       }
-      const repo = await gh.ensureRepo(owner, name, { private: privateRepo, description: 'Приложение для ' + clean.url + ' — сделано в MonoApp', homepage: clean.url });
+      const repo = await gh.ensureRepo(owner, name, { private: privateRepo, description: 'Приложение для ' + clean.url + ' — сделано в BlockoApp', homepage: clean.url });
       full = repo.full_name;
       state.repo = { cls: 'done', text: (repo.created ? 'Создан ' : 'Репозиторий ') + full };
       $('buildRepo').href = repo.html_url;
@@ -835,7 +835,7 @@ ${key.base64}
       toast(item.status === 'error' ? '«' + item.config.name + '»: сборка не удалась' : '«' + item.config.name + '» готово, файлы в «Моих приложениях»', 6000);
     }
     if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
-      new Notification('MonoApp', { body: item.config.name + (item.status === 'error' ? ': ошибка сборки' : ': приложение готово'), icon: item.thumb });
+      new Notification('BlockoApp', { body: item.config.name + (item.status === 'error' ? ': ошибка сборки' : ': приложение готово'), icon: item.thumb });
     }
   }
 
@@ -1011,7 +1011,7 @@ ${key.base64}
   $('mTour').onclick = () => { showView('new'); Tour.start(); };
   $('mRepo').href = 'https://github.com/' + repoOfSite();
   $('mDesktop').href = 'https://github.com/' + repoOfSite() + '/releases/latest';
-  $('mVersion').textContent = 'MonoApp ' + self.MONO_VERSION;
+  $('mVersion').textContent = 'BlockoApp ' + self.BLOCKO_VERSION;
 
   let installPrompt = null;
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; $('mInstall').hidden = false; });
@@ -1026,14 +1026,14 @@ ${key.base64}
     document.body.appendChild(box);
   }
 
-  if (window.monoDesktop) {
+  if (window.blockoDesktop) {
     // Программа для ПК: обновления из релизов GitHub.
-    window.monoDesktop.onUpdate((u) => {
-      if (u.type === 'available') showUpdate(u.version, () => window.monoDesktop.install());
+    window.blockoDesktop.onUpdate((u) => {
+      if (u.type === 'available') showUpdate(u.version, () => window.blockoDesktop.install());
       if (u.type === 'progress') toast('Загрузка обновления: ' + u.percent + '%', 1500);
       if (u.type === 'error') toast('Обновление: ' + u.message, 5000);
     });
-    window.monoDesktop.check();
+    window.blockoDesktop.check();
     $('mDesktop').hidden = true;
   } else if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').then((reg) => {

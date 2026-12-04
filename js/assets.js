@@ -1,5 +1,5 @@
 // Создаётся скриптом scripts/release.js
-self.MONO_ASSETS = [
+self.BLOCKO_ASSETS = [
  "index.html",
  "manifest.webmanifest",
  "css/style.css",
@@ -30,7 +30,7 @@ self.MONO_ASSETS = [
  "factory/android/app/proguard-rules.pro",
  "factory/android/app/src/main/AndroidManifest.xml",
  "factory/android/app/src/main/assets/offline.html",
- "factory/android/app/src/main/java/app/monoapp/shell/MainActivity.java",
+ "factory/android/app/src/main/java/app/blockoapp/shell/MainActivity.java",
  "factory/android/app/src/main/res/values/themes.xml",
  "factory/android/app/src/main/res/xml/file_paths.xml",
  "factory/android/build.gradle",
@@ -45,6 +45,6 @@ self.MONO_ASSETS = [
  "factory/desktop/src-tauri/Cargo.toml",
  "factory/desktop/src-tauri/build.rs",
  "factory/desktop/src-tauri/src/main.rs",
- "factory/ios/MonoApp/App.swift",
+ "factory/ios/BlockoApp/App.swift",
  "factory/scripts/prepare.mjs"
 ];

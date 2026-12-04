@@ -3,8 +3,8 @@ const { version, notes, repo } = require('./version.js');
 const [owner, name] = repo.split('/');
 
 module.exports = {
-  appId: 'io.github.devgeniy.monoapp',
-  productName: 'MonoApp',
+  appId: 'io.github.devgeniy.blockoapp',
+  productName: 'BlockoApp',
   extraMetadata: { version },
   directories: { output: 'dist' },
   files: ['main.js', 'preload.js', 'app-info.json', 'app/**/*'],
@@ -16,8 +16,8 @@ module.exports = {
     perMachine: false,
     allowToChangeInstallationDirectory: true,
     createDesktopShortcut: true,
-    artifactName: 'MonoApp-setup-${version}.${ext}',
-    shortcutName: 'MonoApp',
+    artifactName: 'BlockoApp-setup-${version}.${ext}',
+    shortcutName: 'BlockoApp',
   },
-  linux: { target: 'AppImage', category: 'Utility', artifactName: 'MonoApp-${version}.${ext}' },
+  linux: { target: 'AppImage', category: 'Utility', artifactName: 'BlockoApp-${version}.${ext}' },
 };

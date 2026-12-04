@@ -1,4 +1,4 @@
-/* MonoApp. Те же темы, что у MonoPen: --accent — фирменные «чернила». */
+/* BlockoApp. Те же темы, что у MonoPen: --accent — фирменные «чернила». */
 :root{
   --bg:#fff;--soft:#f1f1f5;--soft2:#e7e7ee;--line:#d0d0da;--line2:#a9a9b8;--text:#16151f;--muted:#5c5b6c;
   --accent:#4b3df5;--accent-text:#fff;--accent-soft:rgba(75,61,245,.12);
@@ -76,10 +76,10 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 .layout{flex:1;display:grid;grid-template-columns:minmax(380px,520px) 1fr;min-height:0}
 .form>*{flex:none}
 .form{border-right:1px solid var(--line);padding:18px 18px 110px;display:flex;flex-direction:column;gap:14px;overflow:auto;max-height:calc(100dvh - 52px)}
-.stage{position:sticky;top:52px;height:calc(100dvh - 52px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 16px 96px;background:
+.stage{position:sticky;top:52px;height:calc(100dvh - 52px);display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px;background:
   radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/22px 22px,var(--soft);overflow:hidden}
 .stage .switch{flex:none}
-.stage-body{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.stage-body{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;container-type:size}
 .stage-note{flex:none;max-width:520px;text-align:center;color:var(--muted);font-size:12px}
 
 /* первый шаг */
@@ -161,10 +161,11 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 .bar .status{flex:1;font-size:12px;color:var(--muted);min-width:0}
 
 /* ---------- предпросмотр ---------- */
-.phone{--w:300px;position:relative;width:var(--w);aspect-ratio:9/19.3;max-height:100%;border-radius:44px;background:#0d0d12;padding:11px;box-shadow:0 30px 70px rgba(10,10,30,.35),inset 0 0 0 2px #2a2a33}
-.phone .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--app-bg,#fff);display:flex;flex-direction:column}
-.phone .statusbar{flex:none;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font:600 12px var(--ui);background:var(--app-theme,#4b3df5);color:var(--app-on-theme,#fff)}
-.phone .statusbar .notch{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0d0d12}
+/* Телефон и окно меряются по высоте области: пропорции не ломаются ни на маленьком экране, ни при масштабе браузера. */
+.phone{position:relative;height:min(100cqh,700px);width:auto;aspect-ratio:9/19.3;border-radius:clamp(30px,7cqh,44px);background:#0d0d12;padding:11px;box-shadow:0 30px 70px rgba(10,10,30,.35),inset 0 0 0 2px #2a2a33}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:clamp(22px,5.4cqh,34px);overflow:hidden;background:var(--app-bg,#fff);display:flex;flex-direction:column}
+.phone .statusbar{flex:none;height:clamp(26px,5.4cqh,34px);display:flex;align-items:center;justify-content:space-between;padding:0 9% 0 10%;font:600 clamp(10px,1.9cqh,12px) var(--ui);background:var(--app-theme,#4b3df5);color:var(--app-on-theme,#fff)}
+.phone .statusbar .notch{position:absolute;left:50%;top:1.3%;transform:translateX(-50%);width:28%;height:3.4%;max-height:22px;border-radius:12px;background:#0d0d12}
 .phone .statusbar i{display:flex;gap:4px;align-items:center}
 .phone .statusbar i svg{width:13px;height:13px;stroke-width:2.2}
 .phone .page{position:relative;flex:1;overflow:hidden;background:var(--app-bg,#fff)}
@@ -177,14 +178,16 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px
 .splash canvas{width:96px;height:96px;border-radius:24px}
 .splash.gone{opacity:0;pointer-events:none}
 .blocked{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--app-on-bg);font-size:13px;z-index:1}
-.window{position:relative;width:min(100%,920px);aspect-ratio:16/10.5;max-height:100%;border-radius:12px;overflow:hidden;background:var(--app-bg,#fff);box-shadow:0 30px 70px rgba(10,10,30,.3),0 0 0 1px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.window{position:relative;width:min(100cqw,920px,150cqh);aspect-ratio:16/10.5;border-radius:12px;overflow:hidden;background:var(--app-bg,#fff);box-shadow:0 30px 70px rgba(10,10,30,.3),0 0 0 1px rgba(0,0,0,.12);display:flex;flex-direction:column}
 .window .titlebar{flex:none;height:34px;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;background:#f3f3f6;color:#222;font-size:12px;border-bottom:1px solid #ddd}
 .window .titlebar canvas{width:16px;height:16px;border-radius:4px}
 .window .titlebar .ctrl{margin-left:auto;display:flex}
 .window .titlebar .ctrl span{width:40px;height:34px;display:grid;place-items:center;color:#555}
 .window .titlebar .ctrl svg{width:12px;height:12px}
 .window .page{position:relative;flex:1;overflow:hidden}
-.icons{display:flex;flex-direction:column;align-items:center;gap:22px;max-width:640px}
+.icons{display:flex;flex-direction:column;align-items:center;gap:22px;max-width:640px;transform-origin:center}
+@container (max-height:600px){.icons{transform:scale(.82)}}
+@container (max-height:480px){.icons{transform:scale(.66)}}
 .homescreen{display:grid;grid-template-columns:repeat(4,86px);gap:20px 14px;padding:26px 22px;border-radius:28px;background:linear-gradient(160deg,#5b6cff,#b05bff 55%,#ff8fb1);box-shadow:var(--shadow)}
 .homescreen figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.35);text-align:center}
 .homescreen figure canvas,.homescreen figure .ghost-icon{width:62px;height:62px}
@@ -250,6 +253,15 @@ pre.snippet{margin:0;padding:10px 12px;border-radius:10px;background:var(--soft)
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:60;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:13px;max-width:calc(100vw - 32px)}
 .update{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--accent);box-shadow:var(--shadow)}
 
+/* ---------- компьютер: прокручивается только форма ---------- */
+@media (min-width:901px){
+  body{height:100dvh;overflow:hidden}
+  .layout{height:calc(100dvh - 52px);min-height:0}
+  .form{height:100%;max-height:none;overscroll-behavior:contain}
+  .stage{position:relative;top:0;height:100%}
+  .apps{max-width:none;overflow:auto;min-height:0;padding:24px max(24px,calc((100vw - 1100px)/2))}
+}
+
 /* ---------- телефон ---------- */
 .only-mobile{display:none}
 @media (max-width:900px){
@@ -259,8 +271,7 @@ pre.snippet{margin:0;padding:10px 12px;border-radius:10px;background:var(--soft)
   .layout{display:block}
   .form{border-right:0;max-height:none;overflow:visible;padding:14px 14px 110px}
   .stage{position:relative;top:0;height:auto;min-height:560px;padding:16px 10px 24px}
-  .stage-body{min-height:520px}
-  .phone{--w:min(280px,78vw)}
+  .stage-body{height:min(600px,150vw);flex:none}
   .bar{width:100%;border-right:0;padding:10px 14px}
   .bar .ghost .label-long{display:none}
   .only-mobile{display:revert}
@@ -274,9 +285,11 @@ pre.snippet{margin:0;padding:10px 12px;border-radius:10px;background:var(--soft)
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- приветствие ---------- */
-#welcome{width:min(580px,calc(100vw - 24px))}
-#welcome .content{padding:0 20px 16px;gap:14px}
-.w-hero{margin:0 -20px;padding:26px 20px 22px;background:linear-gradient(135deg,#4b3df5,#9b3df5 55%,#ff3d9a);color:#fff;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+#welcome{width:min(580px,calc(100vw - 24px));overflow:hidden}
+#welcome[open]{display:flex;flex-direction:column}
+#welcome .content{padding:16px 20px;gap:14px;flex:1;min-height:0;max-height:none}
+#welcomeHero{flex:none}
+.w-hero{padding:22px 20px 20px;background:linear-gradient(135deg,#4b3df5,#9b3df5 55%,#ff3d9a);color:#fff;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
 .w-hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:28px solid rgba(255,255,255,.12)}
 .w-hero .logo{padding:0;font-size:24px;color:#fff}
 .w-hero .logo svg{width:32px;height:32px}

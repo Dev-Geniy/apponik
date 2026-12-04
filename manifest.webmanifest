@@ -1,6 +1,6 @@
 {
-  "name": "MonoApp — сайт в приложение",
-  "short_name": "MonoApp",
+  "name": "BlockoApp — сайт в приложение",
+  "short_name": "BlockoApp",
   "description": "Бесплатно превращает сайт в приложение для Android, Windows, Linux, macOS и iOS",
   "lang": "ru",
   "start_url": "./",

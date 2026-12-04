@@ -13,7 +13,7 @@ function files(entry) {
 }
 
 const assets = () => WEB.flatMap(files).filter((f) => !/LICENSE|\.md$|js\/assets\.js$/.test(f));
-const assetsText = () => '// Создаётся скриптом scripts/release.js\nself.MONO_ASSETS = ' + JSON.stringify(assets(), null, 1) + ';\n';
+const assetsText = () => '// Создаётся скриптом scripts/release.js\nself.BLOCKO_ASSETS = ' + JSON.stringify(assets(), null, 1) + ';\n';
 
 // Шаблон, который уходит в репозиторий приложения. config.json и иконки создаются для каждого приложения отдельно.
 // Папки с точкой лежат как _github и _gitignore: GitHub Pages может не отдавать файлы, имя которых начинается с точки.
@@ -39,8 +39,8 @@ function release(argv) {
     if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('Версия вида 1.1.0');
     if (!notes.length) throw new Error('Добавьте хотя бы одну строку «что нового»');
     let text = fs.readFileSync(file, 'utf8');
-    text = text.replace(/MONO_VERSION\s*=\s*'[^']*'/, "MONO_VERSION = '" + version + "'")
-      .replace(/MONO_NOTES\s*=\s*\[[\s\S]*?\];/, () => 'MONO_NOTES = [\n' + notes.map((n) => '  ' + quote(n) + ',\n').join('') + '];');
+    text = text.replace(/BLOCKO_VERSION\s*=\s*'[^']*'/, "BLOCKO_VERSION = '" + version + "'")
+      .replace(/BLOCKO_NOTES\s*=\s*\[[\s\S]*?\];/, () => 'BLOCKO_NOTES = [\n' + notes.map((n) => '  ' + quote(n) + ',\n').join('') + '];');
     fs.writeFileSync(file, text);
   }
   fs.writeFileSync(path.join(root, 'js/factory-files.js'), templateText());

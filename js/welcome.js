@@ -1,8 +1,8 @@
-/* Окно приветствия при каждом входе: что умеет MonoApp, донат по желанию, установка. */
+/* Окно приветствия при каждом входе: что умеет BlockoApp, донат по желанию, установка. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const CONFIG = window.MONO_CONFIG || {};
+  const CONFIG = window.BLOCKO_CONFIG || {};
   let installPrompt = null;
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; if ($('welcome').open) render(); });
 
@@ -43,33 +43,35 @@
   }
 
   function install() {
-    if (window.monoDesktop) return null;
+    if (window.blockoDesktop) return null;
     const parts = [];
     if (installPrompt) parts.push(h('button', { class: 'chip', type: 'button', onclick: async () => { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; render(); } }, 'Установить как приложение'));
-    parts.push(h('a', { class: 'chip', href: $('mDesktop').href, target: '_blank', rel: 'noopener' }, 'Скачать MonoApp для ПК'));
+    parts.push(h('a', { class: 'chip', href: $('mDesktop').href, target: '_blank', rel: 'noopener' }, 'Скачать BlockoApp для ПК'));
     return h('div', { class: 'row' }, parts);
   }
 
   function render() {
     const body = $('welcomeBody');
     body.textContent = '';
-    body.append(...[
+    $('welcomeHero').textContent = '';
+    $('welcomeHero').append(
       h('div', { class: 'w-hero' },
         h('div', { class: 'logo', html: document.querySelector('header .logo').innerHTML }),
         h('span', { class: 'w-free' }, '100% бесплатно'),
         h('h2', {}, 'Сайт в приложение за 10 минут'),
         h('p', {}, 'Android, Windows, Linux, macOS и iPhone из одной ссылки. Без подписок и водяных знаков: файлы, ключ подписи и исходники остаются у вас.'),
-      ),
+      ));
+    body.append(...[
       h('ul', { class: 'perks' },
         h('li', {}, h('b', {}, 'Всё заполнится само'), 'Вставьте ссылку: название, цвет и иконка подтянутся с сайта'),
         h('li', {}, h('b', {}, 'Сборка в вашем GitHub'), 'Бесплатно, без очередей, файлы появятся в Releases'),
         h('li', {}, h('b', {}, 'Лёгкие приложения'), 'APK около 120 КБ, установщик для ПК около 3 МБ'),
         h('li', {}, h('b', {}, 'Без токена тоже можно'), 'Архив проекта или веб-приложение для iPhone'),
       ),
-      h('p', { class: 'small muted' }, 'MonoApp работает бесплатно и без ограничений. Если он сэкономил вам деньги, поддержите развитие донатом, по желанию:'),
+      h('p', { class: 'small muted' }, 'BlockoApp работает бесплатно и без ограничений. Если он сэкономил вам деньги, поддержите развитие донатом, по желанию:'),
       wallets(),
       install(),
-      h('p', { class: 'dev' }, 'Разработчик: ', h('a', { href: 'https://chernov.men', target: '_blank', rel: 'noopener' }, 'Chernov Agency'), ' · версия ' + self.MONO_VERSION),
+      h('p', { class: 'dev' }, 'Разработчик: ', h('a', { href: 'https://chernov.men', target: '_blank', rel: 'noopener' }, 'Chernov Agency'), ' · версия ' + self.BLOCKO_VERSION),
     ].filter(Boolean));
   }
 
@@ -77,6 +79,7 @@
     render();
     if (!$('welcome').open) $('welcome').showModal();
     $('welcome').querySelector('.foot .primary').focus();
+    $('welcomeBody').scrollTop = 0;
   }
 
   window.Welcome = {

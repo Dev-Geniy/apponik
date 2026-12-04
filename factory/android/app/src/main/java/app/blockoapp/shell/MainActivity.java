@@ -1,4 +1,4 @@
-package app.monoapp.shell;
+package app.blockoapp.shell;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -137,7 +137,7 @@ public class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        web.addJavascriptInterface(new Bridge(), "MonoApp");
+        web.addJavascriptInterface(new Bridge(), "BlockoApp");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -287,7 +287,7 @@ public class MainActivity extends Activity {
         web.loadUrl(OFFLINE + "?lang=" + BuildConfig.LANG + "&color=" + color + "&online=" + online());
     }
 
-    /** Доступно странице как window.MonoApp. */
+    /** Доступно странице как window.BlockoApp. */
     public class Bridge {
         @JavascriptInterface
         public void retry() {
