@@ -76,6 +76,7 @@
   <a id="mDesktop" href="#" target="_blank" rel="noopener" role="menuitem"><svg><use href="#i-windows"/></svg>Программа для ПК</a>
   <a id="mRepo" href="#" target="_blank" rel="noopener" role="menuitem"><svg><use href="#i-github"/></svg>Исходный код</a>
   <hr>
+  <button id="mTour" role="menuitem"><svg><use href="#i-info"/></svg>Как это работает?</button>
   <button id="mToken" role="menuitem"><svg><use href="#i-key"/></svg>Токен GitHub</button>
   <button id="mDonate" role="menuitem"><svg><use href="#i-heart"/></svg>Поддержать проект</button>
   <button id="mReset" role="menuitem"><svg><use href="#i-refresh"/></svg>Начать заново</button>
@@ -236,6 +237,7 @@
         <label class="toggle"><input type="checkbox" id="privateRepo"><span><b>Закрытый репозиторий</b><span>Скачивать файлы смогут только те, у кого есть доступ. Бесплатные минуты сборки ограничены.</span></span></label>
       </div>
     </details>
+    <p class="dev form-foot">Разработчик: <a href="https://chernov.men" target="_blank" rel="noopener">Chernov Agency</a> · MonoApp бесплатный</p>
   </section>
 
   <section class="stage" aria-label="Предпросмотр">
@@ -288,6 +290,7 @@
     <p>Соберите первое: вставьте ссылку на сайт на вкладке «Новое приложение».</p>
   </div>
   <p class="muted small" style="margin-top:18px">Список хранится в этом браузере. Сами приложения лежат в ваших репозиториях на GitHub.</p>
+  <p class="dev">Разработчик: <a href="https://chernov.men" target="_blank" rel="noopener">Chernov Agency</a></p>
 </main>
 
 <!-- ======================= Окна ======================= -->
@@ -362,9 +365,9 @@
   <div class="foot"><span class="grow"></span><button class="ghost" data-close>Отмена</button><button class="primary" id="zipDownload"><svg><use href="#i-download"/></svg>Скачать</button></div>
 </dialog>
 
-<dialog id="dlgDonate">
-  <div class="head"><h2>Поддержать MonoApp</h2><button class="icon-btn" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
-  <div class="content" id="donateBody"></div>
+<dialog id="welcome" aria-label="Добро пожаловать">
+  <div class="content" id="welcomeBody"></div>
+  <div class="foot"><button class="ghost" id="welcomeTour">Как это работает?</button><span class="grow"></span><button class="primary" data-close>Начать работу</button></div>
 </dialog>
 
 <dialog id="dlgConfirm">
@@ -384,6 +387,8 @@
 <script src="js/store.js"></script>
 <script src="js/pwa.js"></script>
 <script src="vendor/qrcode.js"></script>
+<script src="js/welcome.js"></script>
+<script src="js/tour.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

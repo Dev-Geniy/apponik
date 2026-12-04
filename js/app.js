@@ -1007,19 +1007,8 @@ ${key.base64}
   };
 
   /* ---------- донаты, меню, установка, обновления ---------- */
-  $('mDonate').onclick = () => {
-    const w = CONFIG.wallets || [];
-    $('donateBody').innerHTML = '<p>MonoApp бесплатный и без рекламы. Если он сэкономил вам деньги, поддержите проект.</p>' + (w.length ? w.map((x, i) =>
-      `<div class="qr"><canvas data-i="${i}"></canvas><div><b>${esc(x.label)}</b> <span class="muted">${esc(x.network)}</span><pre class="snippet" style="margin-top:6px">${esc(x.address)}</pre>
-      <button class="chip" data-copy="${esc(x.address)}" style="margin-top:6px">Скопировать адрес</button></div></div>`).join('')
-      + '<p class="note">Проверьте сеть перед переводом: перевод в криптовалюте не отменить.</p>' : '<p class="muted">Кошельки пока не указаны.</p>');
-    for (const c of $('donateBody').querySelectorAll('canvas')) drawQr(c, w[c.dataset.i].address);
-    $('dlgDonate').showModal();
-  };
-  $('donateBody').onclick = (e) => {
-    const b = e.target.closest('[data-copy]');
-    if (b) navigator.clipboard.writeText(b.dataset.copy).then(() => toast('Адрес скопирован'));
-  };
+  $('mDonate').onclick = () => Welcome.open();
+  $('mTour').onclick = () => { showView('new'); Tour.start(); };
   $('mRepo').href = 'https://github.com/' + repoOfSite();
   $('mDesktop').href = 'https://github.com/' + repoOfSite() + '/releases/latest';
   $('mVersion').textContent = 'MonoApp ' + self.MONO_VERSION;
@@ -1082,8 +1071,21 @@ ${key.base64}
     suggestColors(icon.image && icon.kind !== 'letter' ? Icon.palette(icon.image) : null);
     changed();
     renderAppsCount();
-    if (shared) { $('url').value = shared; $('urlForm').requestSubmit(); }
-    else if (!started) $('url').focus();
+    // Обучение: открывает нужные карточки и виды предпросмотра под каждый шаг.
+    Tour.init({
+      prepare(name) {
+        showView('new');
+        if (name.startsWith('card')) $(name).open = true;
+        if (['phone', 'icons'].includes(name)) document.querySelector('.stage .switch [data-view="' + name + '"]').click();
+      },
+      done() { if (!started) $('url').focus(); },
+    });
+    // Приветствие с донатом по желанию при каждом входе, после него — обучение для новичков.
+    Welcome.start(() => {
+      if (!Tour.done()) Tour.start();
+      else if (shared) { $('url').value = shared; $('urlForm').requestSubmit(); }
+      else if (!started) $('url').focus();
+    });
     // Незаконченные сборки продолжаем отслеживать.
     if (token()) for (const a of Store.apps()) if (a.status === 'building') watch(a.id, token(), null);
     if ('Notification' in window && Notification.permission === 'default' && Store.apps().length) {
