@@ -1,0 +1,14 @@
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+desktop/src-tauri/icons/
+desktop/icon.png
+ios/build/
+ios/Payload/
+ios/App.xcodeproj/
+*.p12
+*.jks

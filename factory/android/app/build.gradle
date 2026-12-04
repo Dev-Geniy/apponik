@@ -1,0 +1,72 @@
+// Все настройки приложения берутся из config.json в корне репозитория.
+import groovy.json.JsonSlurper
+
+plugins { id 'com.android.application' }
+
+def cfg = new JsonSlurper().parse(rootProject.file('../config.json'))
+def esc = { String s -> s.replace('\\', '\\\\').replace('"', '\\"') }
+def host = new URI(cfg.url as String).host
+def hosts = ((cfg.allowedHosts ?: []) + [host]).unique().join(',')
+
+android {
+    namespace 'app.monoapp.shell'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId cfg.id
+        minSdk 24
+        targetSdk 36
+        versionCode((cfg.build ?: 1) as int)
+        versionName cfg.version ?: '1.0.0'
+        resValue 'string', 'app_name', cfg.name
+        resValue 'color', 'brand', cfg.themeColor ?: '#4b3df5'
+        resValue 'color', 'splash', cfg.backgroundColor ?: '#ffffff'
+        buildConfigField 'String', 'START_URL', '"' + esc(cfg.url as String) + '"'
+        buildConfigField 'String', 'HOSTS', '"' + esc(hosts) + '"'
+        buildConfigField 'String', 'UA_SUFFIX', '"' + esc((cfg.userAgentSuffix ?: 'MonoApp') as String) + '"'
+        buildConfigField 'String', 'LANG', '"' + esc((cfg.language ?: 'ru') as String) + '"'
+        buildConfigField 'boolean', 'PULL_TO_REFRESH', String.valueOf(cfg.pullToRefresh != false)
+        buildConfigField 'boolean', 'PROGRESS_BAR', String.valueOf(cfg.progressBar != false)
+        buildConfigField 'boolean', 'ZOOM', String.valueOf(cfg.zoom == true)
+        buildConfigField 'boolean', 'EXTERNAL_IN_BROWSER', String.valueOf(cfg.externalLinks != 'app')
+        manifestPlaceholders = [
+            orientation: [portrait: 'portrait', landscape: 'landscape'][cfg.orientation] ?: 'unspecified',
+            cleartext  : String.valueOf((cfg.url as String).startsWith('http:')),
+        ]
+    }
+
+    signingConfigs {
+        release {
+            def file = System.getenv('KEYSTORE_FILE')
+            if (file) {
+                storeFile new File(file)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS') ?: 'app'
+                keyPassword System.getenv('KEY_PASSWORD') ?: System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (System.getenv('KEYSTORE_FILE')) signingConfig signingConfigs.release
+        }
+    }
+
+    buildFeatures { buildConfig true; resValues true }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.17.0'
+    implementation 'androidx.core:core-splashscreen:1.2.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
+    implementation 'androidx.webkit:webkit:1.15.0'
+}

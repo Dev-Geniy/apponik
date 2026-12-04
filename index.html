@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MonoApp — сайт в приложение для Android, Windows, Linux, macOS и iOS</title>
+  <meta name="description" content="Бесплатно превратите сайт в приложение: APK и AAB для Android, установщик для Windows, AppImage для Linux, DMG для macOS. Сборка в вашем GitHub, без водяных знаков.">
+  <meta name="theme-color" content="#4b3df5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Тема до отрисовки, чтобы не мигало.
+    try {
+      var t = JSON.parse(localStorage.getItem('monoapp:theme') || '"system"');
+      document.documentElement.dataset.theme = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="8" fill="var(--accent)"/><rect x="10" y="7.5" width="12" height="17" rx="2.6" fill="none" stroke="var(--accent-text)" stroke-width="2"/><path d="M14 21h4" stroke="var(--accent-text)" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 16V11a7 7 0 0 1 14 0v5zM7.5 5.5 6 3.5M16.5 5.5 18 3.5"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM13 4.2l8-1.2v8.5h-8zM3 12.5h7.5v7L3 18.5zM13 12.5h8V21l-8-1.2z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12 15h5"/></symbol>
+    <symbol id="i-mac" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1.6"/><path d="M2 19h20l-1.5-4h-17z"/></symbol>
+    <symbol id="i-ios" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-zip" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M10 6h1M10 9h1M10 12h1M9.5 15h2v3h-2z"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6z"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0M12 20h.01"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M5 10h9v4H5z"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="side">
+    <a class="logo" href="landing/" title="О проекте"><svg><use href="#i-logo"/></svg><span>Mono<em>App</em></span></a>
+  </div>
+  <div class="center">
+    <div class="switch" role="group" aria-label="Раздел">
+      <button id="tabNew" aria-pressed="true"><svg><use href="#i-plus"/></svg><span class="label-long">Новое приложение</span><span class="only-mobile">Новое</span></button>
+      <button id="tabApps" aria-pressed="false"><svg><use href="#i-grid"/></svg><span class="label-long">Мои приложения</span><span class="only-mobile">Мои</span> <span class="count" id="appsCount" hidden>0</span></button>
+    </div>
+  </div>
+  <div class="side end">
+    <button class="icon-btn" id="btnTheme" title="Тема" aria-haspopup="menu"><svg><use href="#i-sun"/></svg></button>
+    <button class="icon-btn" id="btnMenu" title="Меню" aria-haspopup="menu"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<div class="popup" id="themeMenu" role="menu" hidden></div>
+<div class="popup" id="mainMenu" role="menu" hidden>
+  <a href="landing/" role="menuitem"><svg><use href="#i-info"/></svg>О проекте</a>
+  <button id="mInstall" role="menuitem" hidden><svg><use href="#i-download"/></svg>Установить MonoApp</button>
+  <a id="mDesktop" href="#" target="_blank" rel="noopener" role="menuitem"><svg><use href="#i-windows"/></svg>Программа для ПК</a>
+  <a id="mRepo" href="#" target="_blank" rel="noopener" role="menuitem"><svg><use href="#i-github"/></svg>Исходный код</a>
+  <hr>
+  <button id="mToken" role="menuitem"><svg><use href="#i-key"/></svg>Токен GitHub</button>
+  <button id="mDonate" role="menuitem"><svg><use href="#i-heart"/></svg>Поддержать проект</button>
+  <button id="mReset" role="menuitem"><svg><use href="#i-refresh"/></svg>Начать заново</button>
+  <hr>
+  <div class="label" id="mVersion">MonoApp</div>
+</div>
+
+<!-- ======================= Новое приложение ======================= -->
+<main class="layout" id="viewNew">
+  <section class="form" id="form" novalidate>
+    <div class="start">
+      <h1>Сайт в <em>приложение</em><br>для телефона и компьютера</h1>
+      <p class="muted">Android, Windows, Linux, macOS и iOS. Бесплатно, без водяных знаков, файлы ваши.</p>
+      <form class="url" id="urlForm" novalidate>
+        <input id="url" type="text" inputmode="url" autocapitalize="off" placeholder="https://ваш-сайт.com" autocomplete="url" spellcheck="false" aria-label="Ссылка на сайт" required>
+        <button class="primary" type="submit" id="btnInspect">Начать</button>
+      </form>
+      <div class="field"><div class="error" id="urlError" hidden></div></div>
+      <div class="checks" id="checks" hidden></div>
+    </div>
+
+    <details class="card" id="cardLook" open>
+      <summary><span class="num">1</span><h3>Название и иконка</h3><span class="sum" id="sumLook"></span><svg class="caret"><use href="#i-caret"/></svg></summary>
+      <div class="body">
+        <div class="two">
+          <div class="field" data-field="name">
+            <label for="name">Название</label>
+            <input id="name" maxlength="50" placeholder="Мой магазин">
+            <div class="error" hidden></div>
+          </div>
+          <div class="field">
+            <label for="shortName">Под иконкой</label>
+            <input id="shortName" maxlength="30" placeholder="Магазин">
+            <div class="hint">Короткое, до 12 символов</div>
+          </div>
+        </div>
+        <div class="icon-edit">
+          <div>
+            <div class="drop" id="drop" tabindex="0" role="button" aria-label="Загрузить иконку">
+              <canvas id="iconCanvas" width="240" height="240"></canvas>
+              <div class="drop-hint">Заменить</div>
+            </div>
+            <input type="file" id="iconFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+          </div>
+          <div class="field" style="gap:10px">
+            <div class="row">
+              <button class="chip" type="button" id="btnIconUpload"><svg><use href="#i-download"/></svg>Своя картинка</button>
+              <button class="chip" type="button" id="btnIconSite" hidden><svg><use href="#i-web"/></svg>С сайта</button>
+              <button class="chip" type="button" id="btnIconLetter">Буква</button>
+            </div>
+            <div class="field">
+              <div class="label">Фон иконки</div>
+              <div class="row">
+                <div class="color"><input type="color" id="iconBackgroundPick" aria-label="Фон иконки"><input type="text" id="iconBackground" maxlength="7" spellcheck="false"></div>
+                <div class="suggest" id="iconSuggest"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="padding" class="label">Отступ <span class="muted" id="paddingValue"></span></label>
+              <input type="range" id="padding" min="0" max="35" step="1" value="16">
+            </div>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field" data-field="themeColor">
+            <div class="label">Цвет верхней строки</div>
+            <div class="color"><input type="color" id="themeColorPick" aria-label="Цвет верхней строки"><input type="text" id="themeColor" maxlength="7" spellcheck="false"></div>
+            <div class="error" hidden></div>
+          </div>
+          <div class="field" data-field="backgroundColor">
+            <div class="label">Фон заставки</div>
+            <div class="color"><input type="color" id="backgroundColorPick" aria-label="Фон заставки"><input type="text" id="backgroundColor" maxlength="7" spellcheck="false"></div>
+            <div class="error" hidden></div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="card" id="cardPlatforms" open>
+      <summary><span class="num">2</span><h3>Для каких систем</h3><span class="sum" id="sumPlatforms"></span><svg class="caret"><use href="#i-caret"/></svg></summary>
+      <div class="body">
+        <div class="platforms" id="platforms">
+          <label class="platform"><input type="checkbox" value="android"><span class="logo-os"><svg><use href="#i-android"/></svg></span><span><b>Android</b><span>APK на телефон и AAB для Google Play</span></span></label>
+          <label class="platform"><input type="checkbox" value="windows"><span class="logo-os"><svg><use href="#i-windows"/></svg></span><span><b>Windows</b><span>Установщик .exe, около 3 МБ</span></span></label>
+          <label class="platform"><input type="checkbox" value="linux"><span class="logo-os"><svg><use href="#i-linux"/></svg></span><span><b>Linux</b><span>AppImage и .deb</span></span></label>
+          <label class="platform"><input type="checkbox" value="macos"><span class="logo-os"><svg><use href="#i-mac"/></svg></span><span><b>macOS</b><span>.dmg, без подписи Apple</span></span></label>
+          <label class="platform"><input type="checkbox" value="ios"><span class="tag">бета</span><span class="logo-os"><svg><use href="#i-ios"/></svg></span><span><b>iPhone и iPad</b><span>.ipa через AltStore или Sideloadly</span></span></label>
+          <button type="button" class="platform" id="btnPwaCard" style="text-align:left;background:none"><span class="logo-os"><svg><use href="#i-web"/></svg></span><span><b>Веб-приложение</b><span>Установка прямо с сайта, и на iPhone</span></span></button>
+        </div>
+        <div class="field"><div class="error" id="platformsError" hidden></div></div>
+      </div>
+    </details>
+
+    <details class="card" id="cardBehavior">
+      <summary><span class="num">3</span><h3>Поведение</h3><span class="sum" id="sumBehavior"></span><svg class="caret"><use href="#i-caret"/></svg></summary>
+      <div class="body">
+        <label class="toggle"><input type="checkbox" id="pullToRefresh"><span><b>Обновление потягиванием вниз</b><span>Как в соцсетях</span></span></label>
+        <label class="toggle"><input type="checkbox" id="progressBar"><span><b>Полоса загрузки страницы</b><span>Тонкая линия сверху, пока грузится</span></span></label>
+        <label class="toggle"><input type="checkbox" id="externalInBrowser"><span><b>Чужие ссылки открывать в браузере</b><span>Ваш сайт остаётся в приложении, остальное в Chrome или Safari</span></span></label>
+        <label class="toggle"><input type="checkbox" id="zoom"><span><b>Масштаб двумя пальцами</b><span>Обычно не нужен, если сайт адаптивный</span></span></label>
+        <div class="field">
+          <div class="label">Поворот экрана на телефоне</div>
+          <div class="seg" id="orientation">
+            <label><input type="radio" name="orientation" value="auto">Любой</label>
+            <label><input type="radio" name="orientation" value="portrait">Книжный</label>
+            <label><input type="radio" name="orientation" value="landscape">Альбомный</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="label">Сайт может просить</div>
+          <div class="three">
+            <label class="toggle"><input type="checkbox" id="pCamera"><span><b>Камеру</b></span></label>
+            <label class="toggle"><input type="checkbox" id="pMicrophone"><span><b>Микрофон</b></span></label>
+            <label class="toggle"><input type="checkbox" id="pLocation"><span><b>Геолокацию</b></span></label>
+          </div>
+          <div class="hint">Отмечайте, только если сайт этим пользуется: лишние разрешения пугают людей и Google Play.</div>
+        </div>
+        <div class="field">
+          <label for="allowedHosts">Другие адреса, которые открывать внутри</label>
+          <input id="allowedHosts" placeholder="pay.example.com, accounts.google.com" spellcheck="false">
+          <div class="hint">Через запятую. Поддомены вашего сайта уже входят.</div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="language">Язык служебных надписей</label>
+            <select id="language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select>
+          </div>
+          <div class="field">
+            <label for="deskSize">Окно на компьютере</label>
+            <select id="deskSize"><option value="1280x820">1280 × 820</option><option value="1024x720">1024 × 720</option><option value="1440x900">1440 × 900</option><option value="430x860">Узкое, как телефон</option><option value="max">На весь экран</option></select>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="card" id="cardTech">
+      <summary><span class="num">4</span><h3>Для магазинов и обновлений</h3><span class="sum" id="sumTech"></span><svg class="caret"><use href="#i-caret"/></svg></summary>
+      <div class="body">
+        <div class="field" data-field="id">
+          <label for="appId">Идентификатор приложения</label>
+          <input id="appId" spellcheck="false" placeholder="com.example.webapp">
+          <div class="hint">После публикации в Google Play менять нельзя.</div>
+          <div class="error" hidden></div>
+        </div>
+        <div class="two">
+          <div class="field" data-field="version">
+            <label for="version">Версия</label>
+            <input id="version" spellcheck="false" placeholder="1.0.0">
+            <div class="error" hidden></div>
+          </div>
+          <div class="field" data-field="build">
+            <label for="build">Номер сборки</label>
+            <input id="build" type="number" min="1" step="1">
+            <div class="hint">Растёт с каждым обновлением</div>
+            <div class="error" hidden></div>
+          </div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="privateRepo"><span><b>Закрытый репозиторий</b><span>Скачивать файлы смогут только те, у кого есть доступ. Бесплатные минуты сборки ограничены.</span></span></label>
+      </div>
+    </details>
+  </section>
+
+  <section class="stage" aria-label="Предпросмотр">
+    <div class="switch" role="group" aria-label="Что показать">
+      <button data-view="phone" aria-pressed="true"><svg><use href="#i-ios"/></svg>Телефон</button>
+      <button data-view="desktop" aria-pressed="false"><svg><use href="#i-mac"/></svg>Компьютер</button>
+      <button data-view="icons" aria-pressed="false"><svg><use href="#i-grid"/></svg>Иконки</button>
+    </div>
+    <div class="stage-body">
+      <div class="phone" id="phone">
+        <div class="screen">
+          <div class="statusbar"><span id="clock">9:41</span><span class="notch"></span><i><svg><use href="#i-wifi"/></svg><svg><use href="#i-battery"/></svg></i></div>
+          <div class="page" id="phonePage">
+            <div class="progress-demo" id="phoneProgress"></div>
+            <div class="splash" id="splash"><canvas width="192" height="192"></canvas></div>
+            <div class="blocked" id="phoneEmpty">Вставьте ссылку на сайт слева</div>
+          </div>
+          <div class="navbar"></div>
+        </div>
+      </div>
+      <div class="window" id="window" hidden>
+        <div class="titlebar"><canvas width="32" height="32"></canvas><span id="winTitle">Приложение</span><span class="ctrl"><span><svg><use href="#i-min"/></svg></span><span><svg><use href="#i-max"/></svg></span><span><svg><use href="#i-x"/></svg></span></span></div>
+        <div class="page" id="winPage"><div class="blocked">Вставьте ссылку на сайт слева</div></div>
+      </div>
+      <div class="icons" id="iconsView" hidden>
+        <div class="homescreen" id="homescreen"></div>
+        <div class="masks" id="masks"></div>
+      </div>
+    </div>
+    <p class="stage-note" id="stageNote">Сайт показан как в приложении. Если он не виден, значит запрещает встраивание в чужие страницы, а в приложении откроется нормально.</p>
+  </section>
+
+  <div class="bar">
+    <div class="status" id="barStatus">Вставьте ссылку на сайт</div>
+    <button class="ghost" type="button" id="btnZip" title="Скачать проект архивом"><svg><use href="#i-zip"/></svg><span class="label-long">Проект</span></button>
+    <button class="primary" type="button" id="btnBuild"><svg><use href="#i-rocket"/></svg>Собрать</button>
+  </div>
+</main>
+
+<!-- ======================= Мои приложения ======================= -->
+<main class="apps" id="viewApps" hidden>
+  <div class="apps-head">
+    <h2 class="grow">Мои приложения</h2>
+    <button class="primary" id="btnNewApp"><svg><use href="#i-plus"/></svg>Новое</button>
+  </div>
+  <div class="apps-grid" id="appsGrid"></div>
+  <div class="empty" id="appsEmpty" hidden>
+    <svg><use href="#i-grid"/></svg>
+    <h3>Здесь появятся ваши приложения</h3>
+    <p>Соберите первое: вставьте ссылку на сайт на вкладке «Новое приложение».</p>
+  </div>
+  <p class="muted small" style="margin-top:18px">Список хранится в этом браузере. Сами приложения лежат в ваших репозиториях на GitHub.</p>
+</main>
+
+<!-- ======================= Окна ======================= -->
+<dialog id="dlgToken">
+  <div class="head"><h2>Подключите GitHub</h2><button class="icon-btn" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+  <div class="content">
+    <p>Приложение собирается бесплатно на серверах GitHub в <b>вашем</b> аккаунте. Файлы, ключ подписи и история остаются у вас, без очередей и водяных знаков.</p>
+    <ol class="howto">
+      <li>Нет аккаунта? <a href="https://github.com/signup" target="_blank" rel="noopener">Зарегистрируйтесь</a>, это бесплатно.</li>
+      <li>Откройте <a id="tokenLink" href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=MonoApp" target="_blank" rel="noopener">создание токена</a>: галочки <code>repo</code> и <code>workflow</code> уже стоят.</li>
+      <li>Срок: на ваш выбор. Нажмите <b>Generate token</b> внизу и скопируйте его.</li>
+    </ol>
+    <div class="field">
+      <label for="token">Токен</label>
+      <input id="token" type="password" placeholder="ghp_…" autocomplete="off" spellcheck="false">
+      <div class="error" id="tokenError" hidden></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="tokenRemember" checked><span><b>Запомнить на этом устройстве</b><span>Токен хранится только в этом браузере и отправляется только на api.github.com</span></span></label>
+  </div>
+  <div class="foot"><button class="ghost" id="tokenForget" hidden>Забыть токен</button><span class="grow"></span><button class="ghost" data-close>Отмена</button><button class="primary" id="tokenSave">Подключить</button></div>
+</dialog>
+
+<dialog id="dlgBuild">
+  <div class="head"><h2 id="buildTitle">Сборка</h2><button class="icon-btn" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+  <div class="content">
+    <ul class="steps" id="buildSteps"></ul>
+    <div class="jobs" id="buildJobs" hidden></div>
+    <div class="note warn" id="buildError" hidden></div>
+    <div id="keyBackup" hidden class="note">
+      <b>Сохраните ключ подписи Android.</b> Он уже в секретах репозитория, но без копии вы не опубликуете обновление,
+      если удалите репозиторий. <div class="row" style="margin-top:8px"><button class="chip" id="btnKeyDownload"><svg><use href="#i-key"/></svg>Скачать ключ и пароль</button></div>
+    </div>
+    <div class="downloads" id="buildFiles" hidden></div>
+    <div class="qr" id="buildQr" hidden><canvas></canvas><div><b>Наведите камеру телефона</b><p class="muted small">Откроется загрузка APK. Android спросит разрешение ставить приложения из браузера: это нормально для файлов не из Google Play.</p></div></div>
+  </div>
+  <div class="foot">
+    <a class="ghost" id="buildRepo" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-github"/></svg>Репозиторий</a>
+    <a class="ghost" id="buildLog" href="#" target="_blank" rel="noopener" hidden><svg><use href="#i-external"/></svg>Журнал сборки</a>
+    <span class="grow"></span>
+    <button class="ghost" id="buildRetry" hidden><svg><use href="#i-refresh"/></svg>Повторить</button>
+    <button class="primary" data-close>Готово</button>
+  </div>
+</dialog>
+
+<dialog id="dlgPwa">
+  <div class="head"><h2>Веб-приложение для вашего сайта</h2><button class="icon-btn" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+  <div class="content">
+    <p>Добавьте на сайт три файла, и его можно будет установить прямо из браузера: «Установить приложение» в Chrome и Edge,
+      «На экран Домой» в Safari на iPhone. Без магазинов и сборки.</p>
+    <ol class="howto">
+      <li>Скачайте архив и распакуйте его в корень сайта (рядом с <code>index.html</code>).</li>
+      <li>Вставьте эти строки внутрь <code>&lt;head&gt;</code> на всех страницах:</li>
+    </ol>
+    <pre class="snippet" id="pwaSnippet"></pre>
+    <div class="note">Если сайт уже на WordPress, Tilda или конструкторе без доступа к файлам, используйте сборку для Android и ПК.</div>
+  </div>
+  <div class="foot"><button class="ghost" id="pwaCopy">Скопировать строки</button><span class="grow"></span><button class="primary" id="pwaDownload"><svg><use href="#i-download"/></svg>Скачать архив</button></div>
+</dialog>
+
+<dialog id="dlgZip">
+  <div class="head"><h2>Проект архивом</h2><button class="icon-btn" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+  <div class="content">
+    <p>В архиве весь проект: настройки, иконки и автоматическая сборка. Подходит, если не хотите давать токен.</p>
+    <ol class="howto">
+      <li>Создайте <b>новый публичный</b> репозиторий на GitHub и загрузите в него всё содержимое архива, включая папку <code>.github</code>.</li>
+      <li>Через минуту вкладка <b>Actions</b> покажет сборку, файлы появятся в <b>Releases</b>.</li>
+      <li>Чтобы обновления Android ставились поверх, добавьте в Settings → Secrets → Actions секреты
+        <code>ANDROID_KEYSTORE</code> и <code>ANDROID_KEYSTORE_PASSWORD</code> из файла <code>SIGNING.txt</code> (если отметите ниже).</li>
+    </ol>
+    <label class="toggle"><input type="checkbox" id="zipKey" checked><span><b>Создать ключ подписи Android</b><span>Положим в архив файл SIGNING.txt. Не загружайте его в репозиторий.</span></span></label>
+  </div>
+  <div class="foot"><span class="grow"></span><button class="ghost" data-close>Отмена</button><button class="primary" id="zipDownload"><svg><use href="#i-download"/></svg>Скачать</button></div>
+</dialog>
+
+<dialog id="dlgDonate">
+  <div class="head"><h2>Поддержать MonoApp</h2><button class="icon-btn" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+  <div class="content" id="donateBody"></div>
+</dialog>
+
+<dialog id="dlgConfirm">
+  <div class="head"><h2 id="confirmTitle">Подтвердите</h2></div>
+  <div class="content"><p id="confirmText"></p></div>
+  <div class="foot"><button class="ghost" value="no" id="confirmNo">Отмена</button><button class="primary" value="yes" id="confirmYes">Да</button></div>
+</dialog>
+
+<script src="js/version.js"></script>
+<script src="js/config.js"></script>
+<script src="js/factory-files.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/factory.js"></script>
+<script src="js/icon.js"></script>
+<script src="js/github.js"></script>
+<script src="js/keystore.js"></script>
+<script src="js/store.js"></script>
+<script src="js/pwa.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

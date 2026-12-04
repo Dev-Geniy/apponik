@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MonoApp — сайт в приложение для Android, Windows, Linux, macOS и iOS бесплатно</title>
+  <meta name="description" content="Превратите сайт в приложение бесплатно: APK и AAB для Android, установщик для Windows, AppImage для Linux, DMG для macOS. Без водяных знаков, ключ подписи и файлы ваши, открытый код.">
+  <meta property="og:title" content="MonoApp — сайт в приложение, бесплатно">
+  <meta property="og:description" content="Вставьте ссылку и получите приложение для телефона и компьютера за 10 минут. Без подписок и водяных знаков.">
+  <meta name="theme-color" content="#4b3df5">
+  <link rel="icon" href="../icons/icon-192.png">
+  <style>
+    :root {
+      --ink: #4b3df5; --ink-deep: #2a1fb8; --signal: #ff3d9a; --paper: #fff; --mist: #f1f1f6; --graphite: #16151f; --slate: #5c5b6c;
+      --line: #d9d8e3; --night: #16142a; --ok: #1d7a45; --no: #b4233a;
+      --mono: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--graphite); background: var(--paper); -webkit-font-smoothing: antialiased; }
+    a { color: var(--ink); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { margin: 0; letter-spacing: -0.035em; line-height: 1.05; }
+    h2 { font-size: clamp(30px, 4.4vw, 48px); font-weight: 800; }
+    h3 { font-size: 20px; letter-spacing: -0.02em; line-height: 1.2; }
+    p { margin: 0; }
+    .lead { font-size: 19px; color: var(--slate); max-width: 56ch; }
+    .i { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 12px; border: 0; cursor: pointer;
+      font: 700 16px system-ui, sans-serif; text-decoration: none; transition: transform .15s, box-shadow .15s, border-color .15s; }
+    .btn .i { width: 20px; height: 20px; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.main { background: var(--ink); color: #fff; box-shadow: 0 10px 30px rgba(75, 61, 245, .35); }
+    .btn.main:hover { box-shadow: 0 14px 36px rgba(75, 61, 245, .45); }
+    .btn.ghost { color: var(--graphite); background: transparent; border: 1.5px solid var(--line); }
+    .btn.ghost:hover { border-color: var(--graphite); }
+    :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+
+    .top { display: flex; align-items: center; gap: 24px; padding: 20px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -0.03em; color: var(--graphite); text-decoration: none; }
+    .brand svg { width: 34px; height: 34px; }
+    .brand span span { color: var(--ink); }
+    .top nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; align-items: center; }
+    .top nav a { color: var(--slate); text-decoration: none; }
+    .top nav a:hover { color: var(--graphite); }
+    .top nav .btn { padding: 10px 16px; font-size: 15px; color: #fff; }
+
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 48px 0 96px; }
+    .hero h1 { font-size: clamp(42px, 6.2vw, 78px); font-weight: 850; letter-spacing: -0.05em; }
+    .hero h1 em { font-style: normal; color: var(--ink); }
+    .hero .lead { margin: 24px 0 34px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .free { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 15px; color: var(--slate); padding: 0; list-style: none; }
+    .free li { display: flex; align-items: center; gap: 6px; }
+    .free .i { width: 17px; height: 17px; color: var(--ink); }
+
+    /* сцена: ссылка превращается в приложения */
+    .scene { position: relative; height: 480px; }
+    .urlbar { position: absolute; left: 0; top: 10px; display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid var(--line);
+      border-radius: 14px; padding: 12px 16px; font: 15px var(--mono); box-shadow: 0 14px 34px rgba(22, 21, 31, .1); min-width: 270px; z-index: 3; }
+    .urlbar .i { width: 18px; height: 18px; color: var(--slate); }
+    .urlbar b { font-weight: 500; }
+    .urlbar .caret { width: 2px; height: 18px; background: var(--ink); animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .laptop { position: absolute; right: 0; top: 70px; width: 78%; z-index: 1; }
+    .laptop .screen { aspect-ratio: 16 / 10; border-radius: 14px 14px 0 0; background: #0e0d18; padding: 9px 9px 0; }
+    .laptop .base { height: 14px; background: linear-gradient(#d9d8e3, #b9b8c8); border-radius: 0 0 12px 12px; margin: 0 -5%; }
+    .app-window { height: 100%; border-radius: 6px 6px 0 0; overflow: hidden; display: flex; flex-direction: column; background: var(--app-bg, #fff); }
+    .app-window .title { height: 26px; flex: none; display: flex; align-items: center; gap: 7px; padding: 0 10px; background: #f3f3f6; font: 600 11px system-ui, sans-serif; color: #333; }
+    .app-window .title i { width: 13px; height: 13px; border-radius: 4px; background: var(--app, #4b3df5); }
+    .app-window .title s { margin-left: auto; text-decoration: none; letter-spacing: 6px; color: #888; }
+    .fake { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+    .fake .nav { display: flex; gap: 8px; align-items: center; }
+    .fake .nav i { width: 22px; height: 22px; border-radius: 7px; background: var(--app); }
+    .fake .nav b { height: 8px; width: 70px; border-radius: 4px; background: #e2e1ea; }
+    .fake .nav u { margin-left: auto; height: 20px; width: 64px; border-radius: 6px; background: var(--app); opacity: .9; }
+    .fake .hero-block { flex: 1; border-radius: 10px; background: linear-gradient(135deg, var(--app), var(--app2, #ff3d9a)); opacity: .92; }
+    .fake .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .fake .row i { height: 34px; border-radius: 8px; background: #ecebf3; }
+    .phone { position: absolute; left: 8%; bottom: 0; width: 170px; aspect-ratio: 9 / 19; border-radius: 30px; background: #0e0d18; padding: 7px; z-index: 2;
+      box-shadow: 0 30px 70px rgba(22, 20, 42, .35); }
+    .phone .in { height: 100%; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; background: var(--app-bg, #fff); position: relative; }
+    .phone .sb { height: 22px; flex: none; background: var(--app); }
+    .phone .fake { padding: 10px; gap: 7px; }
+    .phone .fake .row { grid-template-columns: 1fr 1fr; }
+    .phone .splash { position: absolute; inset: 0; display: grid; place-items: center; background: var(--app-bg, #fff); transition: opacity .5s; }
+    .phone .splash i { width: 54px; height: 54px; border-radius: 15px; background: var(--app); box-shadow: 0 10px 24px rgba(0, 0, 0, .15); display: grid; place-items: center;
+      color: #fff; font: 800 28px system-ui, sans-serif; font-style: normal; }
+    .phone .splash.gone { opacity: 0; }
+    .file { position: absolute; display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 12px; padding: 9px 13px; font: 700 13.5px system-ui, sans-serif;
+      box-shadow: 0 16px 36px rgba(22, 21, 31, .16); z-index: 4; opacity: 0; transform: translateY(10px); transition: opacity .4s, transform .4s; }
+    .file small { font-weight: 500; color: var(--slate); }
+    .file .i { width: 18px; height: 18px; color: var(--ink); }
+    .file.show { opacity: 1; transform: none; }
+    .f1 { left: 46%; bottom: 40px; }
+    .f2 { right: 4%; top: 52px; }
+    .f3 { right: 10%; bottom: 96px; }
+
+    .systems { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: center; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--slate); font-weight: 600; }
+    .systems span { display: inline-flex; align-items: center; gap: 8px; }
+    .systems .i { color: var(--ink); }
+
+    section { padding: 96px 0; }
+    .head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 52px; }
+    .head p { color: var(--slate); font-size: 18px; }
+    .mist { background: var(--mist); }
+    .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: s; }
+    .steps li { counter-increment: s; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 28px; position: relative; }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; margin-bottom: 18px; }
+    .steps p { color: var(--slate); font-size: 16px; margin-top: 8px; }
+    .steps .art { margin-top: 18px; font: 13px/1.6 var(--mono); background: var(--mist); border-radius: 12px; padding: 12px 14px; color: var(--graphite); }
+    .steps .art em { font-style: normal; color: var(--ink); font-weight: 700; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 10px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .feature:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(22, 21, 31, .08); border-color: #c7c5d6; }
+    .feature p { color: var(--slate); font-size: 16px; }
+    .feature.ink { background: linear-gradient(150deg, #4b3df5, #3a2ed8); color: #fff; border-color: var(--ink); }
+    .feature.ink p { color: rgba(255, 255, 255, .84); }
+    .badge { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(75, 61, 245, .1); color: var(--ink); margin-bottom: 4px; }
+    .feature.ink .badge { background: rgba(255, 255, 255, .16); color: #fff; }
+    .sizes { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; font-size: 14px; }
+    .sizes div { display: grid; grid-template-columns: 96px 1fr 70px; align-items: center; gap: 10px; }
+    .sizes i { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .9); }
+    .sizes .them i { background: rgba(255, 255, 255, .35); }
+
+    .compare { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 15px; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    thead th { font-size: 14px; color: var(--slate); font-weight: 700; background: var(--mist); }
+    thead th.us { color: #fff; background: var(--ink); }
+    td.us { background: rgba(75, 61, 245, .06); font-weight: 650; }
+    th[scope=row] { font-weight: 650; width: 190px; }
+    .y { color: var(--ok); font-weight: 700; }
+    .n { color: var(--no); font-weight: 700; }
+    td small { display: block; color: var(--slate); font-weight: 400; font-size: 13px; }
+    .src { margin-top: 14px; font-size: 13.5px; color: var(--slate); }
+
+    .honest { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .honest div { border-left: 3px solid var(--signal); padding: 4px 0 4px 18px; }
+    .honest p { color: var(--slate); font-size: 16px; margin-top: 6px; }
+
+    .get { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .platform { display: flex; flex-direction: column; gap: 12px; padding: 30px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--paper); color: var(--graphite); text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s; }
+    .platform:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: 0 20px 44px rgba(22, 21, 31, .08); }
+    .platform .i { width: 48px; height: 48px; color: var(--ink); }
+    .platform p { color: var(--slate); font-size: 15px; }
+    .platform .go { margin-top: auto; padding-top: 10px; font-weight: 700; color: var(--ink); }
+
+    details { border-top: 1px solid var(--line); padding: 18px 0; }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 700; font-size: 18px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--ink); font-size: 24px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--slate); margin-top: 10px; max-width: 70ch; }
+    .faq { max-width: 820px; }
+    .final { text-align: center; padding: 110px 0; background: var(--night); color: #fff; }
+    .final h2 { font-size: clamp(36px, 5.5vw, 64px); max-width: 16ch; margin: 0 auto 18px; }
+    .final p { color: #c9c5e8; margin-bottom: 30px; }
+    .final .cta { justify-content: center; }
+    .final .btn.ghost { color: #fff; border-color: rgba(255, 255, 255, .3); }
+    footer { padding: 30px 0 40px; color: var(--slate); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+
+    @media (max-width: 960px) {
+      .hero, .head, .honest { grid-template-columns: 1fr; }
+      .hero { padding-top: 24px; gap: 30px; }
+      .scene { height: 420px; }
+      .steps, .features, .get { grid-template-columns: 1fr; }
+      .top nav a:not(.btn) { display: none; }
+      section { padding: 70px 0; }
+    }
+    @media (max-width: 520px) {
+      .scene { height: 360px; }
+      .urlbar { min-width: 0; font-size: 13px; }
+      .phone { width: 130px; left: 0; }
+      .laptop { width: 92%; top: 80px; }
+      .f2 { display: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="8" fill="#4b3df5"/><rect x="10" y="7.5" width="12" height="17" rx="2.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 21h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></symbol>
+    <symbol id="android" viewBox="0 0 24 24"><path d="M5 16V11a7 7 0 0 1 14 0v5zM7.5 5.5 6 3.5M16.5 5.5 18 3.5"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM13 4.2l8-1.2v8.5h-8zM3 12.5h7.5v7L3 18.5zM13 12.5h8V21l-8-1.2z"/></symbol>
+    <symbol id="linux" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12 15h5"/></symbol>
+    <symbol id="mac" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1.6"/><path d="M2 19h20l-1.5-4h-17z"/></symbol>
+    <symbol id="ios" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1zM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5a15 15 0 0 1 11.3 3.8M5 12.5a10 10 0 0 1 5.2-2.6M14.8 10.2A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M9 13h6M9 17h6"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="feather" viewBox="0 0 24 24"><path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5zM16 8 2 22M17.5 15H9"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../"><svg><use href="#logo"/></svg><span>Mono<span>App</span></span></a>
+    <nav>
+      <a href="#how">Как это работает</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#faq">Вопросы</a>
+      <a class="btn main" href="../">Открыть MonoApp</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Ваш сайт — <em>приложение</em>. Бесплатно и за 10&nbsp;минут.</h1>
+      <p class="lead">Вставьте ссылку, выберите иконку и цвета. MonoApp соберёт приложение для Android, Windows, Linux и macOS на серверах GitHub в вашем аккаунте. Файлы, ключ подписи и исходники остаются у вас.</p>
+      <div class="cta">
+        <a class="btn main" href="../"><svg class="i"><use href="#rocket"/></svg>Сделать приложение</a>
+        <a class="btn ghost" id="pcLink" href="https://github.com/Dev-Geniy/mono-app/releases/latest"><svg class="i"><use href="#windows"/></svg>MonoApp для ПК</a>
+      </div>
+      <ul class="free">
+        <li><svg class="i"><use href="#check"/></svg>Без водяных знаков</li>
+        <li><svg class="i"><use href="#check"/></svg>Без подписки</li>
+        <li><svg class="i"><use href="#check"/></svg>Ключ подписи ваш</li>
+        <li><svg class="i"><use href="#check"/></svg>Открытый код</li>
+      </ul>
+    </div>
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="urlbar"><svg class="i"><use href="#globe"/></svg><b id="typed"></b><span class="caret"></span></div>
+      <div class="laptop">
+        <div class="screen"><div class="app-window"><div class="title"><i></i><span id="winName">Магазин</span><s>— ▢ ✕</s></div>
+          <div class="fake"><div class="nav"><i></i><b></b><u></u></div><div class="hero-block"></div><div class="row"><i></i><i></i><i></i></div></div></div></div>
+        <div class="base"></div>
+      </div>
+      <div class="phone"><div class="in"><div class="sb"></div>
+        <div class="fake"><div class="nav"><i></i><b></b></div><div class="hero-block"></div><div class="row"><i></i><i></i></div><div class="row"><i></i><i></i></div></div>
+        <div class="splash" id="splash"><i id="letter">М</i></div></div></div>
+      <div class="file f1" id="f1"><svg class="i"><use href="#android"/></svg>shop-1.0.0.apk <small>118 КБ</small></div>
+      <div class="file f2" id="f2"><svg class="i"><use href="#windows"/></svg>setup.exe <small>2,8 МБ</small></div>
+      <div class="file f3" id="f3"><svg class="i"><use href="#linux"/></svg>.AppImage <small>Linux</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap systems">
+  <span><svg class="i"><use href="#android"/></svg>Android: APK и AAB</span>
+  <span><svg class="i"><use href="#windows"/></svg>Windows</span>
+  <span><svg class="i"><use href="#linux"/></svg>Linux</span>
+  <span><svg class="i"><use href="#mac"/></svg>macOS</span>
+  <span><svg class="i"><use href="#ios"/></svg>iOS (бета)</span>
+  <span><svg class="i"><use href="#globe"/></svg>Веб-приложение</span>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>Три шага до своего приложения</h2>
+      <p>Сервер не нужен: сборку делает GitHub Actions в вашем бесплатном аккаунте. Мы не храним ни файлы, ни ключи.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Ссылка на сайт</h3><p>Название, цвет и иконку MonoApp возьмёт с сайта сам. Справа сразу видно, как он будет выглядеть на телефоне и компьютере.</p>
+        <div class="art">https://<em>ваш-сайт</em>.com</div></li>
+      <li><h3>Иконка и поведение</h3><p>Своя картинка или буква, фон, отступ. Обновление потягиванием, чужие ссылки в браузере, камера и геолокация, если они нужны.</p>
+        <div class="art">Android · Windows · <em>Linux</em> · macOS</div></li>
+      <li><h3>Собрать</h3><p>Нужен только токен GitHub. Через 5–15 минут файлы появятся в разделе Releases, а для телефона будет QR-код.</p>
+        <div class="art">✓ app-<em>1.0.0</em>.apk · setup.exe</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="mist" id="features">
+  <div class="wrap">
+    <div class="head">
+      <h2>Не просто окно с сайтом</h2>
+      <p>Приложение ведёт себя как настоящее: свой экран загрузки, работа без интернета, файлы, камера и аккуратные ссылки.</p>
+    </div>
+    <div class="features">
+      <div class="feature ink">
+        <div class="badge"><svg class="i"><use href="#feather"/></svg></div>
+        <h3>Лёгкие файлы</h3>
+        <p>Вместо встроенного браузера используется системный, поэтому приложение весит в десятки раз меньше привычных обёрток.</p>
+        <div class="sizes">
+          <div><span>Android</span><i style="width:6%"></i><span>~120 КБ</span></div>
+          <div><span>Windows</span><i style="width:10%"></i><span>~3 МБ</span></div>
+          <div class="them"><span>Electron</span><i style="width:100%"></i><span>~80 МБ</span></div>
+        </div>
+      </div>
+      <div class="feature"><div class="badge"><svg class="i"><use href="#wifi"/></svg></div><h3>Экран «нет интернета»</h3><p>Вместо ошибки браузера понятная страница в ваших цветах и кнопка «Повторить». На трёх языках.</p></div>
+      <div class="feature"><div class="badge"><svg class="i"><use href="#link"/></svg></div><h3>Свои и чужие ссылки</h3><p>Ваш сайт и его поддомены открываются внутри. Остальное, а также телефоны, почта, Telegram и Viber, в нужных приложениях.</p></div>
+      <div class="feature"><div class="badge"><svg class="i"><use href="#file"/></svg></div><h3>Загрузка и скачивание файлов</h3><p>Формы с фото и документами работают, скачанные файлы попадают в «Загрузки» с уведомлением.</p></div>
+      <div class="feature"><div class="badge"><svg class="i"><use href="#camera"/></svg></div><h3>Камера, микрофон, геолокация</h3><p>Только если вы их включили. Разрешение спрашивается у человека, как в обычных приложениях.</p></div>
+      <div class="feature"><div class="badge"><svg class="i"><use href="#key"/></svg></div><h3>Обновления поверх</h3><p>Ключ подписи создаётся в браузере и хранится в секретах вашего репозитория. Новая версия ставится поверх старой.</p></div>
+      <div class="feature"><div class="badge"><svg class="i"><use href="#refresh"/></svg></div><h3>Сайт обновляется сам</h3><p>Меняете сайт, и приложение сразу показывает новое. Пересобирать нужно только при смене иконки или названия.</p></div>
+      <div class="feature"><div class="badge"><svg class="i"><use href="#android"/></svg></div><h3>Готово для Google Play</h3><p>Файл .aab, адаптивная иконка, заставка Android 12+, целевая версия Android 16 по требованиям магазина.</p></div>
+      <div class="feature"><div class="badge"><svg class="i"><use href="#globe"/></svg></div><h3>Веб-приложение для iPhone</h3><p>Набор из манифеста, офлайн-страницы и иконок для вашего сайта: установка в Safari через «На экран Домой».</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="head">
+      <h2>Чем MonoApp отличается</h2>
+      <p>Конструкторы приложений берут деньги за каждую платформу или каждый месяц, а на бесплатных тарифах ставят свой логотип. Бесплатные открытые инструменты требуют командной строки или делают что-то одно.</p>
+    </div>
+    <div class="compare">
+      <table>
+        <thead>
+          <tr><th></th><th class="us">MonoApp</th><th>Median.co</th><th>AppMySite</th><th>WebIntoApp</th><th>PWABuilder</th><th>Pake</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Цена</th><td class="us">Бесплатно</td><td>Платно<small>разовая лицензия или подписка, от ~100 $</small></td><td>От 69 $ в месяц<small>бесплатно с их логотипом</small></td><td>89–99 $ разово<small>есть бесплатный режим</small></td><td>Бесплатно</td><td>Бесплатно</td></tr>
+          <tr><th scope="row">Android</th><td class="us"><span class="y">Да</span> APK и AAB</td><td class="y">Да</td><td class="y">Да</td><td class="y">Да</td><td><span class="y">Да</span><small>только если сайт уже PWA</small></td><td class="n">Нет</td></tr>
+          <tr><th scope="row">Windows, Linux, macOS</th><td class="us"><span class="y">Да</span> все три</td><td class="n">Нет</td><td class="n">Нет</td><td class="n">Нет</td><td><span class="y">Windows</span><small>через Microsoft Store</small></td><td class="y">Да</td></tr>
+          <tr><th scope="row">iOS</th><td class="us">Бета<small>.ipa без подписи + веб-приложение</small></td><td class="y">Да</td><td class="y">Да<small>на платном тарифе</small></td><td class="y">Да</td><td>Проект Xcode</td><td class="n">Нет</td></tr>
+          <tr><th scope="row">Водяной знак</th><td class="us"><span class="y">Нет</span></td><td>—</td><td><span class="n">Да</span><small>на бесплатном</small></td><td>—</td><td class="y">Нет</td><td class="y">Нет</td></tr>
+          <tr><th scope="row">Без командной строки</th><td class="us"><span class="y">Да</span> всё в браузере</td><td class="y">Да</td><td class="y">Да</td><td class="y">Да</td><td class="y">Да</td><td>Через GitHub Actions или CLI</td></tr>
+          <tr><th scope="row">Открытый код</th><td class="us"><span class="y">Да</span></td><td class="n">Нет</td><td class="n">Нет</td><td class="n">Нет</td><td class="y">Да</td><td class="y">Да</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">По открытым данным сервисов и обзоров на декабрь 2026 года. Цены и тарифы меняются, проверяйте на сайтах сервисов.</p>
+  </div>
+</section>
+
+<section class="mist">
+  <div class="wrap">
+    <div class="head">
+      <h2>Честно о магазинах</h2>
+      <p>Собрать приложение можно за 10 минут. С публикацией в магазинах всё зависит от их правил, и мы о них предупреждаем заранее.</p>
+    </div>
+    <div class="honest">
+      <div><h3>Google Play</h3><p>Разовый взнос разработчика 25 $. Приложение, которое лишь повторяет сайт, могут отклонить: добавьте пользу, например вход, уведомления, заказы или каталог.</p></div>
+      <div><h3>App Store</h3><p>Нужен Apple Developer за 99 $ в год и подпись на Mac. Простые обёртки сайтов Apple отклоняет по правилу 4.2, поэтому для iPhone честнее веб-приложение.</p></div>
+      <div><h3>Windows</h3><p>Установщик без платного сертификата: SmartScreen предупредит при первом запуске. «Подробнее» → «Выполнить в любом случае».</p></div>
+      <div><h3>Без магазинов</h3><p>APK можно раздавать по ссылке или QR-коду, установщик для ПК выкладывать на сайт. Это законно и бесплатно.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="head">
+      <h2>Работает там, где удобно</h2>
+      <p>В браузере на любом устройстве или программой для компьютера с автообновлением.</p>
+    </div>
+    <div class="get">
+      <a class="platform" href="../"><svg class="i"><use href="#globe"/></svg><h3>В браузере</h3><p>Ничего не нужно ставить. Работает и на телефоне.</p><span class="go">Открыть →</span></a>
+      <a class="platform" data-dl href="https://github.com/Dev-Geniy/mono-app/releases/latest"><svg class="i"><use href="#windows"/></svg><h3>Windows</h3><p>Установщик MonoApp-setup.exe, обновляется сам.</p><span class="go">Скачать →</span></a>
+      <a class="platform" data-dl href="https://github.com/Dev-Geniy/mono-app/releases/latest"><svg class="i"><use href="#linux"/></svg><h3>Linux</h3><p>MonoApp.AppImage: разрешите запуск и откройте.</p><span class="go">Скачать →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="mist" id="faq">
+  <div class="wrap faq">
+    <h2 style="margin-bottom:30px">Вопросы</h2>
+    <details><summary>Это правда бесплатно? В чём подвох?</summary><p>Да. MonoApp — сайт без сервера: сборку делает GitHub Actions в вашем аккаунте, для публичных репозиториев она бесплатна. Нам не нужно платить за сборки, поэтому и вам не нужно. Проект живёт на донатах.</p></details>
+    <details><summary>Зачем токен GitHub и безопасно ли это?</summary><p>Токен позволяет создать в вашем аккаунте репозиторий приложения, загрузить файлы и запустить сборку. Он хранится только в вашем браузере и отправляется только на api.github.com. Можно выдать токен с коротким сроком и удалить его после сборки в настройках GitHub.</p></details>
+    <details><summary>Можно без GitHub-токена?</summary><p>Да: кнопка «Проект» скачивает архив с готовой сборкой. Загрузите его в новый репозиторий, и GitHub соберёт приложение сам. А для iPhone и браузеров есть веб-приложение: три файла на ваш сайт.</p></details>
+    <details><summary>Когда я меняю сайт, нужно ли пересобирать приложение?</summary><p>Нет. Приложение открывает ваш сайт, поэтому новые товары, статьи и цены появятся сразу. Пересборка нужна, только если вы меняете название, иконку, цвета или поведение. Это кнопка «Обновить» в «Моих приложениях».</p></details>
+    <details><summary>Как выложить в Google Play?</summary><p>Зарегистрируйтесь в Play Console, создайте приложение и загрузите файл .aab из релиза. Ключ подписи уже настроен: Google примет его как ключ загрузки. Сохраните резервную копию ключа, которую MonoApp предложит скачать при первой сборке.</p></details>
+    <details><summary>Почему Android спрашивает разрешение на установку?</summary><p>Так Android реагирует на любые APK не из Google Play. Разрешите установку для браузера, которым скачали файл. Приложения из Google Play это не затрагивает.</p></details>
+    <details><summary>Что с iPhone?</summary><p>Сборка .ipa без подписи — бета: поставить её можно через AltStore или Sideloadly. Для обычных пользователей удобнее веб-приложение: Safari → «Поделиться» → «На экран Домой».</p></details>
+    <details><summary>Можно сделать приложение из чужого сайта?</summary><p>Делайте приложения только для своих сайтов или с разрешения владельца. Приложения, которые выдают себя за чужой сервис, нарушают правила магазинов и закон.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Ваш сайт уже почти приложение</h2>
+    <p>Осталось вставить ссылку.</p>
+    <div class="cta">
+      <a class="btn main" href="../"><svg class="i"><use href="#rocket"/></svg>Сделать приложение</a>
+      <a class="btn ghost" href="https://github.com/Dev-Geniy/mono-app"><svg class="i"><use href="#github"/></svg>Исходный код</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>MonoApp — бесплатно и с открытым кодом. Из семейства <a href="https://dev-geniy.github.io/mono-pen/landing/">MonoPen</a>.</span>
+    <span><a href="../">Открыть сервис</a> · <a href="https://github.com/Dev-Geniy/mono-app">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+  // Адрес репозитория по адресу GitHub Pages: ссылки на загрузку ведут в ваш форк, если он есть.
+  (function () {
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/);
+    if (!m) return;
+    var repo = m[1] + '/' + (location.pathname.split('/')[1] || 'mono-app');
+    document.querySelectorAll('a[href^="https://github.com/Dev-Geniy/mono-app"]').forEach(function (a) {
+      a.href = a.href.replace('Dev-Geniy/mono-app', repo);
+    });
+  })();
+
+  // Сцена на первом экране: печатаем адрес, перекрашиваем приложение, показываем файлы.
+  (function () {
+    var sites = [
+      { url: 'samostroy.shop', name: 'Самострой', c: '#ff7a1a', c2: '#ffcf3d', l: 'С' },
+      { url: 'chernov.men', name: 'Chernov', c: '#2f3be0', c2: '#5bd0ff', l: 'C' },
+      { url: 'skysource.com.ua', name: 'SkySource', c: '#0ea5b7', c2: '#7ee8c4', l: 'S' },
+    ];
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var scene = document.getElementById('scene');
+    var typed = document.getElementById('typed');
+    var i = 0;
+    function show(site) {
+      scene.style.setProperty('--app', site.c);
+      scene.style.setProperty('--app2', site.c2);
+      document.getElementById('winName').textContent = site.name;
+      document.getElementById('letter').textContent = site.l;
+      document.getElementById('f1').firstChild.nextSibling.textContent = site.url.split('.')[0] + '-1.0.0.apk ';
+    }
+    function run() {
+      var site = sites[i++ % sites.length];
+      var splash = document.getElementById('splash');
+      ['f1', 'f2', 'f3'].forEach(function (id) { document.getElementById(id).classList.remove('show'); });
+      splash.classList.remove('gone');
+      show(site);
+      if (reduce) { typed.textContent = site.url; splash.classList.add('gone'); ['f1', 'f2', 'f3'].forEach(function (id) { document.getElementById(id).classList.add('show'); }); return; }
+      typed.textContent = '';
+      var n = 0;
+      var t = setInterval(function () {
+        typed.textContent = site.url.slice(0, ++n);
+        if (n >= site.url.length) {
+          clearInterval(t);
+          setTimeout(function () { splash.classList.add('gone'); }, 700);
+          ['f1', 'f2', 'f3'].forEach(function (id, k) { setTimeout(function () { document.getElementById(id).classList.add('show'); }, 1100 + k * 350); });
+          setTimeout(run, 5200);
+        }
+      }, 75);
+    }
+    run();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+# Собирает приложение из config.json и icon.png и выкладывает файлы в Releases.
+# Создано MonoApp: https://dev-geniy.github.io/mono-app/
+name: Сборка приложения
+
+on:
+  push:
+    branches: [main]
+    paths: [config.json, icon.png, icon-foreground.png, .github/workflows/build.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      android: ${{ steps.plan.outputs.android }}
+      ios: ${{ steps.plan.outputs.ios }}
+      desktop: ${{ steps.plan.outputs.desktop }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Проверка config.json
+        run: node scripts/prepare.mjs check
+      - id: plan
+        name: План сборки
+        run: |
+          node -e '
+            const c = require("./config.json"), p = c.platforms || {};
+            const out = (k, v) => require("fs").appendFileSync(process.env.GITHUB_OUTPUT, k + "=" + v + "\n");
+            const d = [];
+            if (p.windows) d.push({ os: "windows-latest", name: "Windows", bundles: "nsis" });
+            if (p.linux) d.push({ os: "ubuntu-22.04", name: "Linux", bundles: "appimage,deb" });
+            if (p.macos) d.push({ os: "macos-latest", name: "macOS", bundles: "dmg" });
+            out("tag", "v" + c.version + "-" + c.build);
+            out("android", !!p.android);
+            out("ios", !!p.ios);
+            out("desktop", JSON.stringify(d));
+          '
+      - name: Черновик релиза
+        run: |
+          tag="${{ steps.plan.outputs.tag }}"
+          name=$(node -p 'require("./config.json").name')
+          version=$(node -p 'require("./config.json").version')
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release edit "$tag" --draft=true
+          else
+            printf 'Собрано [MonoApp](https://dev-geniy.github.io/mono-app/).\n\n| Система | Файл |\n|---|---|\n| Android | `.apk` установить на телефон, `.aab` для Google Play |\n| Windows | `-setup.exe` |\n| Linux | `.AppImage` или `.deb` |\n| macOS | `.dmg` |\n| iOS (бета) | `.ipa` без подписи, ставится через AltStore или Sideloadly |\n' > notes.md
+            gh release create "$tag" --draft --title "$name $version" --notes-file notes.md --target "$GITHUB_SHA"
+          fi
+
+  android:
+    needs: prepare
+    if: needs.prepare.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Иконки и манифест
+        run: |
+          npm i --no-save --no-package-lock sharp@0.34
+          node scripts/prepare.mjs android
+      - name: Ключ подписи
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.p12"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          else
+            # Без секретов подпись временная: такое приложение нельзя будет обновить поверх, только переустановить.
+            pass=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.p12" -storetype PKCS12 -storepass "$pass" -alias app \
+              -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Temporary"
+            echo "KEYSTORE_PASSWORD=$pass" >> "$GITHUB_ENV"
+            echo "::warning::Нет секретов ANDROID_KEYSTORE и ANDROID_KEYSTORE_PASSWORD: APK подписан временным ключом."
+          fi
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+          echo "KEY_ALIAS=app" >> "$GITHUB_ENV"
+      - name: Сборка APK и AAB
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease bundleRelease
+      - name: Файлы в релиз
+        run: |
+          slug=$(node -p 'require("./config.json").id.split(".").pop()')
+          version=$(node -p 'require("./config.json").version')
+          cp android/app/build/outputs/apk/release/app-release.apk "$slug-$version.apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$slug-$version.aab"
+          gh release upload "${{ needs.prepare.outputs.tag }}" "$slug-$version.apk" "$slug-$version.aab" --clobber
+
+  desktop:
+    needs: prepare
+    if: needs.prepare.outputs.desktop != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.prepare.outputs.desktop) }}
+    name: desktop (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Библиотеки Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - name: Настройки и иконки
+        shell: bash
+        run: |
+          node scripts/prepare.mjs desktop
+          cd desktop
+          npm i --no-package-lock
+          npx tauri icon ../icon.png
+      - name: Сборка
+        working-directory: desktop
+        run: npx tauri build --bundles ${{ matrix.bundles }}
+      - name: Файлы в релиз
+        shell: bash
+        run: |
+          shopt -s nullglob
+          # Латинские имена без пробелов: GitHub портит кириллицу и пробелы в названиях файлов.
+          slug=$(node -p 'require("./config.json").id.split(".").pop()')
+          version=$(node -p 'require("./config.json").version')
+          b=desktop/src-tauri/target/release/bundle
+          mkdir -p out
+          for f in "$b"/nsis/*.exe; do cp "$f" "out/$slug-$version-setup.exe"; done
+          for f in "$b"/appimage/*.AppImage; do cp "$f" "out/$slug-$version.AppImage"; done
+          for f in "$b"/deb/*.deb; do cp "$f" "out/$slug-$version.deb"; done
+          for f in "$b"/dmg/*.dmg; do cp "$f" "out/$slug-$version.dmg"; done
+          gh release upload "${{ needs.prepare.outputs.tag }}" out/* --clobber
+
+  ios:
+    needs: prepare
+    if: needs.prepare.outputs.ios == 'true'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Проект Xcode
+        run: |
+          npm i --no-save --no-package-lock sharp@0.34
+          node scripts/prepare.mjs ios
+          brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Сборка без подписи
+        working-directory: ios
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/build" build
+          mkdir -p Payload && cp -R build/Release-iphoneos/App.app Payload/
+      - name: Файл в релиз
+        run: |
+          slug=$(node -p 'require("./config.json").id.split(".").pop()')
+          version=$(node -p 'require("./config.json").version')
+          (cd ios && zip -qr "../$slug-$version-unsigned.ipa" Payload)
+          gh release upload "${{ needs.prepare.outputs.tag }}" "$slug-$version-unsigned.ipa" --clobber
+
+  publish:
+    needs: [prepare, android, desktop, ios]
+    if: always() && needs.prepare.result == 'success' && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Опубликовать релиз
+        run: |
+          count=$(gh release view "${{ needs.prepare.outputs.tag }}" --json assets -q '.assets | length')
+          if [ "$count" -gt 0 ]; then
+            gh release edit "${{ needs.prepare.outputs.tag }}" --draft=false --latest
+          else
+            echo "::error::Ни одна платформа не собралась, релиз остался черновиком."
+            exit 1
+          fi
