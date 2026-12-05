@@ -1,5 +1,5 @@
 /**
- * BlockoApp: необязательный бэкенд на Google Apps Script.
+ * Apponik: необязательный бэкенд на Google Apps Script.
  * Открывает сайт по ссылке и отдаёт название, цвета, иконку и пару проверок, чтобы форма заполнилась сама.
  * Ничего не хранит, кроме кэша ответов на 6 часов.
  *
@@ -9,7 +9,7 @@
 
 var CACHE_HOURS = 6;
 var MAX_ICON_BYTES = 400 * 1024;
-var UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 BlockoApp';
+var UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 Apponik';
 
 function doGet(e) {
   var p = (e && e.parameter) || {};

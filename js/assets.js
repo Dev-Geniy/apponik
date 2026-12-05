@@ -1,5 +1,5 @@
 // Создаётся скриптом scripts/release.js
-self.BLOCKO_ASSETS = [
+self.APPONIK_ASSETS = [
  "index.html",
  "manifest.webmanifest",
  "css/style.css",
@@ -20,6 +20,7 @@ self.BLOCKO_ASSETS = [
  "vendor/nacl.min.js",
  "vendor/qrcode.js",
  "vendor/sealedbox.js",
+ "icons/chernov.png",
  "icons/icon-192.png",
  "icons/icon-512.png",
  "icons/maskable-512.png",
@@ -31,7 +32,7 @@ self.BLOCKO_ASSETS = [
  "factory/android/app/proguard-rules.pro",
  "factory/android/app/src/main/AndroidManifest.xml",
  "factory/android/app/src/main/assets/offline.html",
- "factory/android/app/src/main/java/app/blockoapp/shell/MainActivity.java",
+ "factory/android/app/src/main/java/app/apponik/shell/MainActivity.java",
  "factory/android/app/src/main/res/values/themes.xml",
  "factory/android/app/src/main/res/xml/file_paths.xml",
  "factory/android/build.gradle",
@@ -46,6 +47,6 @@ self.BLOCKO_ASSETS = [
  "factory/desktop/src-tauri/Cargo.toml",
  "factory/desktop/src-tauri/build.rs",
  "factory/desktop/src-tauri/src/main.rs",
- "factory/ios/BlockoApp/App.swift",
+ "factory/ios/Apponik/App.swift",
  "factory/scripts/prepare.mjs"
 ];

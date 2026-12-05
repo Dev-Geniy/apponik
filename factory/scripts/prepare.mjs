@@ -131,7 +131,7 @@ function desktop() {
 
 async function ios() {
   const img = await sharp();
-  const set = 'ios/BlockoApp/Assets.xcassets/AppIcon.appiconset';
+  const set = 'ios/Apponik/Assets.xcassets/AppIcon.appiconset';
   fs.mkdirSync(path.join(root, set), { recursive: true });
   // App Store не принимает иконку с прозрачностью: кладём на фон.
   await img(path.join(root, 'icon.png')).resize(1024, 1024).flatten({ background: cfg.iconBackground || cfg.backgroundColor || '#ffffff' })
@@ -140,7 +140,7 @@ async function ios() {
     images: [{ filename: 'icon-1024.png', idiom: 'universal', platform: 'ios', size: '1024x1024' }],
     info: { author: 'xcode', version: 1 },
   }, null, 2) + '\n');
-  write('ios/BlockoApp/Config.swift', `// Создаётся из config.json скриптом scripts/prepare.mjs
+  write('ios/Apponik/Config.swift', `// Создаётся из config.json скриптом scripts/prepare.mjs
 import UIKit
 
 enum Config {
@@ -148,7 +148,7 @@ enum Config {
     static let hosts: [String] = ${JSON.stringify([host, ...(cfg.allowedHosts || [])])}
     static let externalInBrowser = ${cfg.externalLinks !== 'app'}
     static let pullToRefresh = ${cfg.pullToRefresh !== false}
-    static let userAgentSuffix = ${JSON.stringify(cfg.userAgentSuffix || 'BlockoApp')}
+    static let userAgentSuffix = ${JSON.stringify(cfg.userAgentSuffix || 'Apponik')}
     static let theme = UIColor(hex: ${JSON.stringify(cfg.themeColor || '#4b3df5')})
     static let background = UIColor(hex: ${JSON.stringify(cfg.backgroundColor || '#ffffff')})
 }
@@ -164,7 +164,7 @@ targets:
   App:
     type: application
     platform: iOS
-    sources: [BlockoApp]
+    sources: [Apponik]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ${cfg.id}

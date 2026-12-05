@@ -1,12 +1,12 @@
-# BlockoApp
+# Apponik
 
 Бесплатный сервис, который превращает сайт в приложение: APK и AAB для Android, установщик для Windows,
 AppImage и .deb для Linux, DMG для macOS, .ipa (бета) для iPhone и веб-приложение для установки прямо с сайта.
 Без водяных знаков и подписок. Сборка идёт на GitHub Actions в аккаунте пользователя, поэтому файлы и ключ подписи остаются у него.
 
-- Сервис: https://dev-geniy.github.io/blocko-app/
-- Страница о проекте: https://dev-geniy.github.io/blocko-app/landing/
-- Программа для ПК: https://github.com/Dev-Geniy/blocko-app/releases/latest
+- Сервис: https://dev-geniy.github.io/apponik/
+- Страница о проекте: https://dev-geniy.github.io/apponik/landing/
+- Программа для ПК: https://github.com/Dev-Geniy/apponik/releases/latest
 
 ## Как это работает
 
@@ -50,7 +50,7 @@ factory/                    шаблон, который уходит в реп�
   android/, desktop/, ios/
 landing/                    страница о проекте
 backend/Code.gs             необязательный Apps Script: название, цвет и иконка сайта
-desktop/                    BlockoApp для ПК (Electron, автообновление из релизов)
+desktop/                    Apponik для ПК (Electron, автообновление из релизов)
 tests/test.js               проверки: node --test tests/test.js
 ```
 
@@ -61,7 +61,7 @@ tests/test.js               проверки: node --test tests/test.js
 
 1. Загрузите всё содержимое репозитория, включая `.github` и `.nojekyll`.
 2. Settings → Pages → Source: **Deploy from a branch** → `main`, папка `/ (root)`.
-3. Через пару минут сервис откроется по адресу `https://ВАШ_ЛОГИН.github.io/blocko-app/`.
+3. Через пару минут сервис откроется по адресу `https://ВАШ_ЛОГИН.github.io/apponik/`.
 
 ## Бэкенд (по желанию)
 
@@ -86,7 +86,7 @@ git add -A && git commit -m "1.1.0" && git push
 ```
 
 - Сайт и установленное веб-приложение предложат «Обновить».
-- `.github/workflows/release.yml` соберёт BlockoApp для Windows и Linux и выложит релиз, программа увидит его при запуске.
+- `.github/workflows/release.yml` соберёт Apponik для Windows и Linux и выложит релиз, программа увидит его при запуске.
 - `scripts/release.js` обновляет и список файлов шаблона (`js/factory-files.js`): после правок в `factory/` запускайте его обязательно,
   иначе тест упадёт.
 

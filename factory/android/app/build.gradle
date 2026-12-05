@@ -9,7 +9,7 @@ def host = new URI(cfg.url as String).host
 def hosts = ((cfg.allowedHosts ?: []) + [host]).unique().join(',')
 
 android {
-    namespace 'app.blockoapp.shell'
+    namespace 'app.apponik.shell'
     compileSdk 36
 
     defaultConfig {
@@ -23,7 +23,7 @@ android {
         resValue 'color', 'splash', cfg.backgroundColor ?: '#ffffff'
         buildConfigField 'String', 'START_URL', '"' + esc(cfg.url as String) + '"'
         buildConfigField 'String', 'HOSTS', '"' + esc(hosts) + '"'
-        buildConfigField 'String', 'UA_SUFFIX', '"' + esc((cfg.userAgentSuffix ?: 'BlockoApp') as String) + '"'
+        buildConfigField 'String', 'UA_SUFFIX', '"' + esc((cfg.userAgentSuffix ?: 'Apponik') as String) + '"'
         buildConfigField 'String', 'LANG', '"' + esc((cfg.language ?: 'ru') as String) + '"'
         buildConfigField 'boolean', 'PULL_TO_REFRESH', String.valueOf(cfg.pullToRefresh != false)
         buildConfigField 'boolean', 'PROGRESS_BAR', String.valueOf(cfg.progressBar != false)

@@ -1,5 +1,5 @@
 # Собирает приложение из config.json и icon.png и выкладывает файлы в Releases.
-# Создано BlockoApp: https://dev-geniy.github.io/blocko-app/
+# Создано Apponik: https://dev-geniy.github.io/apponik/
 name: Сборка приложения
 
 on:
@@ -57,7 +57,7 @@ jobs:
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release edit "$tag" --draft=true
           else
-            printf 'Собрано [BlockoApp](https://dev-geniy.github.io/blocko-app/).\n\n| Система | Файл |\n|---|---|\n| Android | `.apk` установить на телефон, `.aab` для Google Play |\n| Windows | `-setup.exe` |\n| Linux | `.AppImage` или `.deb` |\n| macOS | `.dmg` |\n| iOS (бета) | `.ipa` без подписи, ставится через AltStore или Sideloadly |\n' > notes.md
+            printf 'Собрано [Apponik](https://dev-geniy.github.io/apponik/).\n\n| Система | Файл |\n|---|---|\n| Android | `.apk` установить на телефон, `.aab` для Google Play |\n| Windows | `-setup.exe` |\n| Linux | `.AppImage` или `.deb` |\n| macOS | `.dmg` |\n| iOS (бета) | `.ipa` без подписи, ставится через AltStore или Sideloadly |\n' > notes.md
             gh release create "$tag" --draft --title "$name $version" --notes-file notes.md --target "$GITHUB_SHA"
           fi
 

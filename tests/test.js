@@ -83,7 +83,7 @@ test('проект собирается из шаблона и иконок', as
 });
 
 test('prepare.mjs готовит ПК-версию и отклоняет плохой config.json', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'blockoapp-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'apponik-'));
   fs.cpSync(path.join(root, 'factory'), dir, { recursive: true });
   const cfg = Factory.clean(Object.assign(Factory.defaults('https://example.com'), { name: 'Чернов Агенция', allowedHosts: ['pay.example.org'] }));
   fs.writeFileSync(path.join(dir, 'config.json'), JSON.stringify(cfg));
@@ -154,9 +154,9 @@ test('офлайн-список и версия на месте', () => {
   const self = {};
   vm.runInNewContext(fs.readFileSync(path.join(root, 'js/assets.js'), 'utf8'), { self });
   vm.runInNewContext(fs.readFileSync(path.join(root, 'js/version.js'), 'utf8'), { self });
-  assert.match(self.BLOCKO_VERSION, /^\d+\.\d+\.\d+$/);
-  for (const f of self.BLOCKO_ASSETS) assert.ok(fs.existsSync(path.join(root, f)), f);
-  assert.ok(self.BLOCKO_ASSETS.includes('factory/_github/workflows/build.yml'));
+  assert.match(self.APPONIK_VERSION, /^\d+\.\d+\.\d+$/);
+  for (const f of self.APPONIK_ASSETS) assert.ok(fs.existsSync(path.join(root, f)), f);
+  assert.ok(self.APPONIK_ASSETS.includes('factory/_github/workflows/build.yml'));
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   for (const m of html.matchAll(/<script src="([^"]+)"/g)) assert.ok(fs.existsSync(path.join(root, m[1])), m[1]);
 });

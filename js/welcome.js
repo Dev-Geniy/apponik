@@ -1,8 +1,8 @@
-/* Окно приветствия при каждом входе: что умеет BlockoApp, донат по желанию, установка. */
+/* Окно приветствия при каждом входе: что умеет Apponik, донат по желанию, установка. */
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const CONFIG = window.BLOCKO_CONFIG || {};
+  const CONFIG = window.APPONIK_CONFIG || {};
   let installPrompt = null;
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; if ($('welcome').open) render(); });
 
@@ -43,10 +43,10 @@
   }
 
   function install() {
-    if (window.blockoDesktop) return null;
+    if (window.apponikDesktop) return null;
     const parts = [];
     if (installPrompt) parts.push(h('button', { class: 'chip', type: 'button', onclick: async () => { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; render(); } }, 'Установить как приложение'));
-    parts.push(h('a', { class: 'chip', href: $('mDesktop').href, target: '_blank', rel: 'noopener' }, 'Скачать BlockoApp для ПК'));
+    parts.push(h('a', { class: 'chip', href: 'landing/?download=auto' }, 'Скачать Apponik для ПК'));
     return h('div', { class: 'row' }, parts);
   }
 
@@ -68,10 +68,13 @@
         h('li', {}, h('b', {}, 'Лёгкие приложения'), 'APK около 120 КБ, установщик для ПК около 3 МБ'),
         h('li', {}, h('b', {}, 'Без токена тоже можно'), 'Архив проекта или веб-приложение для iPhone'),
       ),
-      h('p', { class: 'small muted' }, 'BlockoApp работает бесплатно и без ограничений. Если он сэкономил вам деньги, поддержите развитие донатом, по желанию:'),
+      h('p', { class: 'small muted' }, 'Apponik работает бесплатно и без ограничений. Если он сэкономил вам деньги, поддержите развитие донатом, по желанию:'),
       wallets(),
       install(),
-      h('p', { class: 'dev' }, 'Разработчик: ', h('a', { href: 'https://chernov.men', target: '_blank', rel: 'noopener' }, 'Chernov Agency'), ' · версия ' + self.BLOCKO_VERSION),
+      h('p', { class: 'dev' },
+        h('a', { class: 'dev-link', href: 'https://chernov.men/', target: '_blank', rel: 'noopener author', title: 'Сайт разработчика: chernov.men' },
+          h('span', {}, 'Разработчик'), h('img', { src: 'icons/chernov.png', alt: '', width: 22, height: 22 }), h('b', {}, 'Chernov Agency')),
+        h('span', { class: 'muted' }, ' · версия ' + self.APPONIK_VERSION)),
     ].filter(Boolean));
   }
 

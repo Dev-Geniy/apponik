@@ -1,13 +1,13 @@
 /* Офлайн-режим и обновления: вся версия кладётся в отдельный кэш и включается целиком. */
 importScripts('js/version.js', 'js/assets.js');
 
-const PREFIX = 'blockoapp-';
-const CACHE = PREFIX + self.BLOCKO_VERSION;
+const PREFIX = 'apponik-';
+const CACHE = PREFIX + self.APPONIK_VERSION;
 
 self.addEventListener('install', (event) => {
   // cache: 'reload' обходит HTTP-кэш, чтобы в новую версию не попали старые файлы.
   event.waitUntil(caches.open(CACHE).then((cache) =>
-    cache.addAll(['./'].concat(self.BLOCKO_ASSETS).map((url) => new Request(url, { cache: 'reload' })))));
+    cache.addAll(['./'].concat(self.APPONIK_ASSETS).map((url) => new Request(url, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (event) => {

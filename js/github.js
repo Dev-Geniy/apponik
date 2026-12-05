@@ -2,7 +2,7 @@
    Токен живёт только в этом браузере и уходит только на api.github.com. */
 (function (root) {
   'use strict';
-  const API = root.BLOCKO_GITHUB_API || 'https://api.github.com'; // подмена только для тестов
+  const API = root.APPONIK_GITHUB_API || 'https://api.github.com'; // подмена только для тестов
 
   class GitHubError extends Error {
     constructor(message, status) { super(message); this.status = status; }

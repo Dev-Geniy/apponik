@@ -32,7 +32,7 @@
     const utf8 = (v) => ({ value: v, valueTagClass: forge.asn1.Type.UTF8 });
     const attrs = [
       Object.assign({ name: 'commonName' }, utf8(options.name || 'App')),
-      Object.assign({ name: 'organizationName' }, utf8(options.organization || 'BlockoApp')),
+      Object.assign({ name: 'organizationName' }, utf8(options.organization || 'Apponik')),
     ];
     cert.setSubject(attrs);
     cert.setIssuer(attrs);

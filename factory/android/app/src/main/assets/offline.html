@@ -36,7 +36,7 @@
   document.getElementById('d').textContent = online ? l[3] : l[1];
   var b = document.getElementById('b');
   b.textContent = l[4];
-  b.onclick = function () { window.BlockoApp ? BlockoApp.retry() : history.back(); };
+  b.onclick = function () { window.Apponik ? Apponik.retry() : history.back(); };
   window.addEventListener('online', function () { b.click(); });
 </script>
 </body>

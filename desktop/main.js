@@ -1,11 +1,11 @@
-/* BlockoApp для ПК: тот же сервис из папки app, плюс обновления из релизов GitHub. */
+/* Apponik для ПК: тот же сервис из папки app, плюс обновления из релизов GitHub. */
 'use strict';
 const { app, BrowserWindow, protocol, shell, ipcMain, Menu, session } = require('electron');
 const { autoUpdater } = require('electron-updater');
 const fs = require('fs');
 const path = require('path');
 
-const HOME = 'app://blockoapp/';
+const HOME = 'app://apponik/';
 const ROOT = path.join(__dirname, 'app');
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -16,7 +16,7 @@ const info = (() => { try { return require('./app-info.json'); } catch (e) { ret
 const manual = process.platform === 'darwin' || (process.platform === 'linux' && !process.env.APPIMAGE);
 let win = null;
 
-app.setPath('userData', path.join(app.getPath('appData'), 'blockoapp'));
+app.setPath('userData', path.join(app.getPath('appData'), 'apponik'));
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 
@@ -24,7 +24,7 @@ async function serve(request) {
   const url = new URL(request.url);
   const name = decodeURIComponent(url.pathname);
   const file = path.join(ROOT, name === '/' ? 'index.html' : name);
-  if (url.host !== 'blockoapp' || !file.startsWith(ROOT + path.sep)) return new Response('', { status: 404 });
+  if (url.host !== 'apponik' || !file.startsWith(ROOT + path.sep)) return new Response('', { status: 404 });
   try {
     const body = await fs.promises.readFile(file);
     return new Response(body, { headers: { 'Content-Type': (TYPES[path.extname(file)] || 'text/plain') + '; charset=utf-8' } });
@@ -41,7 +41,7 @@ function openOutside(url) {
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1320, height: 860, minWidth: 380, minHeight: 480, backgroundColor: '#ffffff', title: 'BlockoApp', autoHideMenuBar: true,
+    width: 1320, height: 860, minWidth: 380, minHeight: 480, backgroundColor: '#ffffff', title: 'Apponik', autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false },
   });
   win.webContents.setWindowOpenHandler(({ url, frameName }) => {
