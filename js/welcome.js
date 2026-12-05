@@ -46,7 +46,7 @@
     if (window.apponikDesktop) return null;
     const parts = [];
     if (installPrompt) parts.push(h('button', { class: 'chip', type: 'button', onclick: async () => { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; render(); } }, 'Установить как приложение'));
-    parts.push(h('a', { class: 'chip', href: 'landing/?download=auto' }, 'Скачать Apponik для ПК'));
+    parts.push(h('a', { class: 'chip', href: 'https://github.com/Dev-Geniy/apponik/releases/latest', target: '_blank', rel: 'noopener' }, 'Программа для ПК (релизы)'));
     return h('div', { class: 'row' }, parts);
   }
 
